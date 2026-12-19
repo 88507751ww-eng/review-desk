@@ -156,7 +156,7 @@ time{font-weight:630;font-size:.94rem;color:var(--accent)}
 .vtable>div>b:last-child{color:var(--accent)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
 .fields label{color:var(--sub);font-size:.9rem;line-height:1.4;min-width:0;display:grid;align-content:end}
-.fields input,.fields select,textarea,#url{display:block;width:100%;min-width:0;height:46px;color:var(--ink);border:1px solid #cfdde3;border-radius:9px;padding:8px 11px;background:#fff;font-size:1rem;line-height:1.5;outline-color:var(--accent)}
+.fields input,.fields select,textarea,#url,#fixed-url{display:block;width:100%;min-width:0;height:46px;color:var(--ink);border:1px solid #cfdde3;border-radius:9px;padding:8px 11px;background:#fff;font-size:1rem;line-height:1.5;outline-color:var(--accent)}
 .fields input,.fields select{margin-top:6px}
 .has-select{position:relative}.has-select svg{position:absolute;top:calc(50% - 3px);right:12px;pointer-events:none}
 ::placeholder{color:#778e9e}
@@ -297,7 +297,10 @@ dialog .triple+*{margin-top:15px}dialog .primary{width:100%}#url{margin-top:15px
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .asof{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#46637a;font-weight:550;font-size:.84rem;margin:0 1px 10px}.asof span:last-child{color:#167462}.spot .triple strong{font-size:.94rem}.spot .triple{grid-template-columns:1fr .87fr 1.32fr}
 @media(max-width:520px){.asof{margin-bottom:6px}.title{margin-bottom:12px}.title p{line-height:1.52;margin-top:6px}.metrics>div,.metrics>div:nth-child(n+3){padding-top:9px;padding-bottom:9px}.duo{margin-top:10px}.spot .headline{margin:9px 0}}
-@media(max-width:365px){.asof{font-size:.78rem}.spot .triple strong{font-size:.83rem}}
+.asof{justify-content:flex-start;gap:10px;flex-wrap:wrap}.asof span:nth-child(2){color:#167462}
+#latest{display:flex;align-items:center;gap:5px;margin-left:auto;min-height:34px;padding:4px 8px;border-radius:9px;color:#076854;background:#e1f3ed;font-size:.84rem;white-space:nowrap}
+.share-block{padding-bottom:14px}.share-block+.share-block{border-top:1px solid #dce6ec;padding-top:14px}.share-block input,#dialog .share-block #url{margin:9px 0 0;font-size:1rem}.share-block button{width:100%;margin-top:8px}.share-block p.caption{margin-top:4px}
+@media(max-width:365px){.asof{font-size:.76rem;gap:5px}#latest{font-size:.78rem;padding:3px 5px}.spot .triple strong{font-size:.83rem}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -529,7 +532,7 @@ function planPreview(){
 }
 function cols(a,b){return `<div class="cols"><div class="stack">${a}</div><div class="stack">${b}</div></div>`}
 function home(){
- return (published?'<div class="asof"><span>'+E(day.date)+'</span><span>'+(index===days.length-1?'收盘复盘':'历史复算')+' · 仅供研究</span></div>':'')+title(n.headline,n.lede)+metrics()+`<div class="duo">${hero()}${chart()}</div>`+cols(groups(true),planPreview()+prior())
+ return title(n.headline,n.lede)+metrics()+`<div class="duo">${hero()}${chart()}</div>`+cols(groups(true),planPreview()+prior())
 }
 function events(){
  return (n.evolution||[]).length?box('盘中演变',`<div class="tape">${n.evolution.map(([t,a,b])=>`<section><time>${E(t)}</time><div><h3>${E(a)}</h3>${para(b)}</div></section>`).join('')}</div>`,'clock'):''
@@ -611,22 +614,34 @@ function view(){
 }
 const viewId=()=>tabs[page][0]
 const hostedPage=(demo||published)&&['https:','http:'].includes(location.protocol)
+let followLatest=false
+const stablePath=()=>location.pathname+(page?'?p='+viewId():'')
+function edition(){
+ if(!published)return ''
+ const newest=index===days.length-1
+ const refresh=hostedPage?`<button id="latest" type="button" aria-label="刷新并打开最新一期"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg>${newest&&followLatest?'刷新':'看最新'}</button>`:''
+ return `<div class="asof"><span>${E(day.date)}</span><span>${newest?'收盘复盘':'历史复算'} · 仅供研究</span>${refresh}</div>`
+}
 function hash(){
  const tail=page===1&&topic>=0?'&g='+encodeURIComponent(day.themes[topic].k):''
  return (hostedPage?'?':'#')+'d='+day.id+'&p='+viewId()+tail
 }
 function sync(replace=false){
- const h=hash()
- if(hostedPage?location.search===h&&!location.hash:location.hash===h)return
- try{history[replace?'replaceState':'pushState'](null,'',h)}catch(_){location.hash=h.slice(1)}
+ const h=published&&hostedPage&&followLatest
+   ?stablePath()+(page===1&&topic>=0?'&g='+encodeURIComponent(day.themes[topic].k):'')
+   :hash()
+ if(hostedPage?location.href===new URL(h,location.href).href:location.hash===h)return
+ try{history[replace?'replaceState':'pushState'](null,'',h)}catch(_){location.hash=hash().slice(1)}
 }
 function fromHash(){
  const source=location.hash.startsWith('#d=')?location.hash:hostedPage?location.search:location.hash
  const v=new URLSearchParams(source.slice(1)),idx=days.findIndex(z=>z.id===v.get('d'))
  index=idx<0?days.length-1:idx
+ followLatest=idx<0
  page=Math.max(0,tabs.findIndex(t=>t[0]===v.get('p')))
  view();topic=page===1&&v.has('g')?day.themes.findIndex(z=>z.k===v.get('g')):-1
  query='';filter=metric=0;focus=-1;restore();draw()
+ if(published&&hostedPage&&followLatest&&v.has('refresh'))sync(true)
  if(published&&idx<0&&v.has('d'))toast('该日期已不在当前窗口，已显示 '+day.id+' 的复盘')
 }
 function draw(top=true){
@@ -634,7 +649,7 @@ function draw(top=true){
  $('#datebar').innerHTML=days.length>1?`<label class="choose">${svg('calendar',16)}<span>${E(day.short)}</span>${svg('angle',14)}<select id="date" aria-label="选择复盘日期">${days.map((o,i)=>`<option value="${i}" ${index===i?'selected':''}>${E(o.date)}</option>`).reverse().join('')}</select></label>`:`<span class="date-only">${E(day.short)}</span>`
  $('#nav').innerHTML=tabs.map(([ic,mobile,desktop],j)=>`<button data-go="${j}" ${page===j?'aria-current="page"':''}>${svg(ic,21)}<span>${mobile}</span><span>${desktop}</span></button>`).join('')
  $('#foot').textContent=demo?'纯模拟 · 所有名称和数据均为虚构练习样本':'沪深主板 · '+day.id+' 15:00 收盘 · 仅供复盘，不构成投资建议'
- root.innerHTML=[home,themes,target,plan,audit][page]()
+ root.innerHTML=edition()+[home,themes,target,plan,audit][page]()
  if(page===3)calculate()
  if(page===4)filterRows()
  if(top)window.scrollTo(0,0)
@@ -649,11 +664,20 @@ function dialog(title,html){
 function close(){const el=$('#dialog');if(el.close)el.close();else el.removeAttribute('open')}
 function share(){
  const url=location.origin+location.pathname+hash()
+ if(published){
+  const fixed=location.origin+stablePath()
+  const label=tabs[page][2]
+  const spot=day.date+' · '+label+(topic>=0&&page===1?' · '+day.themes[topic].k:'')
+  return dialog('收藏与转发',
+   `<section class="share-block"><h3>固定入口 · ${E(label)}</h3>${para('收藏到微信，下次打开显示最新一期。','caption')}<input id="fixed-url" aria-label="固定入口" readonly value="${E(fixed)}"><button type="button" data-dialog="fixed" class="primary">复制最新${E(page===3?'预案':tabs[page][1])}链接</button></section>`+
+   `<section class="share-block"><h3>${E(spot)}</h3>${para('分享选中的日期，在最近 20 个交易日内可回看。','caption')}<input id="url" aria-label="本期链接" readonly value="${E(url)}"><button type="button" data-dialog="copy" class="ghost">复制本期链接</button></section>`+
+   para('网页公开可见，链接不含你的手记和填报。','caption'))
+ }
  const hint='复制链接发给朋友，或在微信里点右上角菜单转发。'+(demo?'这是公开模拟页，任何人都能打开。':'公开复盘，任何人都能打开。')
  dialog('转发当前页面',para(day.date+' · '+tabs[page][2]+(topic>=0&&page===1?' · '+day.themes[topic].k:''),'question')+para(hint)+`<input id="url" aria-label="页面链接" readonly value="${E(url)}"><button type="button" data-dialog="copy" class="primary">复制链接</button>`+para('链接只包含日期和页面位置，不包含个人手记。','caption'))
 }
-async function copy(){
- const input=$('#url')
+async function copy(selector='#url'){
+ const input=$(selector)
  input.focus();input.select();input.setSelectionRange(0,input.value.length)
  try{
   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(input.value)
@@ -666,6 +690,11 @@ function onClick(e){
  if(!el)return
  const a=el.dataset
  if(el.id==='share')return share()
+ if(el.id==='latest'&&published&&hostedPage){
+  const url=new URL(stablePath(),location.origin)
+  url.searchParams.set('refresh',String(Date.now()))
+  location.replace(url.href);return
+ }
  if(a.go!=null){
   const to=+a.go
   if(to!==page){topic=-1;query='';filter=0;page=to;sync()}
@@ -688,13 +717,14 @@ function onClick(e){
  if(a.filter!=null){filter=+a.filter;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.filter===filter?'true':'false'));filterRows();return}
  if(a.dialog==='close')close()
  if(a.dialog==='copy')copy()
+ if(a.dialog==='fixed')copy('#fixed-url')
  if(a.dialog==='clear')dialog('清空本日记录？',para('将只清除 '+day.date+' 的手记和核验填写，其他日期保留。')+'<div class="actions"><button data-dialog="close" type="button" class="ghost">取消</button><button type="button" data-dialog="confirm" class="danger">确认清空</button></div>')
  if(a.dialog==='confirm'){memo={};remember();close();draw(false);toast(storage?'本日记录已清空':'仅清空了本次页面上的记录')}
 }
 function edit(e){
  const el=e.target
  if(el.id==='date'&&e.type==='change'){
-   index=+el.value;topic=focus=-1;metric=filter=0;query='';view();restore();sync();draw()
+   index=+el.value;followLatest=index===days.length-1;topic=focus=-1;metric=filter=0;query='';view();restore();sync();draw()
  }else if(el.id==='search'){query=el.value;filterRows()}
  else if(el.dataset.f&&fields().has(el.dataset.f)){
    const k=el.dataset.f,value=el.type==='checkbox'?(el.checked?'yes':''):el.value
