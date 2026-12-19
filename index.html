@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="review-reader" content="demo">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>复盘工作台 · 模拟体验</title>
+<meta name="description" content="20 个虚构样本日。查看市场量能、题材演变、模拟观察与条件预案。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122f43'/%3E%3Cpath d='M6 19l5-5v11H6zm7-6 5-5v17h-5z' fill='%237ae3c9'/%3E%3Cpath d='M20 8l5-5v22h-5z' fill='white'/%3E%3C/svg%3E">
+<style>:root{
+ --paper:#f2f6f8;--ink:#142e44;--sub:#546c7d;--faint:#6b7e8d;--rule:#e1e9ed;--accent:#00766b;
+ --win:#cc4541;--loss:#008165;--pad:22px;--radius:17px;--gap:18px;--bar:72px;--bottom:0px;
+ font:16px/1.63 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+ color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;
+ scroll-padding-top:calc(var(--bar) + 12px)
+}
+*{box-sizing:border-box}
+body,button,h1,h2,h3,p,select,input,textarea,dialog{margin:0}
+body{word-break:normal;overflow-wrap:anywhere;padding-bottom:calc(var(--bottom) + env(safe-area-inset-bottom,0px))}
+body,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+input,select,button,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums;background:transparent}
+button,select{cursor:pointer;touch-action:manipulation}
+button,select{-webkit-appearance:none;appearance:none;padding:0;border:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.35;text-align:center;font-weight:570}
+button:active{opacity:.72}a{color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:3px solid #00a994;outline-offset:2px}
+main:focus{outline:0}
+svg{flex:none;display:block}
+[hidden]{display:none!important}
+h1,h2,h3,b,strong,.brand{font-weight:660}
+h1{font-size:1.8rem;line-height:1.32;letter-spacing:-.025em}
+h2{font-size:1.09rem;line-height:1.4;display:flex;align-items:center;gap:8px}
+h3{font-size:1rem;line-height:1.55}
+p{color:#344e62;line-height:1.72}p+p{margin-top:10px}
+small,.fine,.caption,.axis,.key{font-size:.83rem;color:var(--sub);line-height:1.52}
+small{display:block}
+.caption{display:block;font-size:.88rem}
+p.caption{margin:7px 0 0}
+.tag{font-size:.84rem;background:#e5f6f0;padding:4px 8px;color:#006e5a;line-height:1.35;font-weight:560;border-radius:6px;text-align:center}
+.tag.soft{background:#eef2f6;color:#53697b}.tag.main{background:#007969;color:white}
+.up{color:var(--win)}.down{color:var(--loss)}
+.wrap{margin:0 auto;width:min(1160px,94%)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row>*,.cols>*,.duo>*,.stack>*,.row>div>*{min-width:0}
+.skip{position:fixed;left:-300px;z-index:10;background:white}.skip:focus{left:10px}
+header{background:#fff;box-shadow:0 1px 0 #dbe4ea;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px;height:var(--bar)}
+.brand{gap:9px;font-size:1.18rem;flex-shrink:0;letter-spacing:-.03em}
+#mode{font-size:.8rem;line-height:1.55;color:#126959;font-weight:600;background:#e3f5ee;white-space:nowrap;padding:2px 6px;border-radius:5px}
+nav{order:1;height:100%;display:flex;align-items:stretch;justify-content:center;gap:clamp(18px,2.1vw,42px);margin:auto}
+nav button{position:relative;font-size:.94rem;font-weight:550;color:var(--sub);white-space:nowrap;padding:0 1px}
+nav button[aria-current]{color:var(--accent);font-weight:650}
+nav button[aria-current]::after{content:'';position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--accent);border-radius:2px}
+nav svg,nav button span:first-of-type{display:none}
+#datebar,.sbtn{order:2}
+#datebar{white-space:nowrap;font-weight:570;color:var(--ink)}
+.choose,.sbtn,.date-only{display:flex;align-items:center;justify-content:center;position:relative;font-size:.89rem;gap:8px;border:1px solid #d9e3e9;border-radius:10px;background:white;padding:0 11px;height:40px}
+.choose select{position:absolute;inset:0;width:100%;height:100%;font-size:1rem;opacity:0}
+.choose:focus-within{outline:2px solid var(--accent)}
+.date-only{border:none;padding:0}
+.sbtn{width:40px;color:var(--accent)}
+main{padding:26px 0 0}
+.title{margin:0 0 20px}
+.title p{margin-top:8px;color:var(--sub);line-height:1.62;max-width:66em}
+.block,.metrics,.spot{background:white;border-radius:var(--radius);border:1px solid #dfe8ed;box-shadow:0 2px 5px #102f4204}
+.block,.spot{padding:var(--pad)}
+.metrics{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr 1fr;margin-bottom:var(--gap)}
+.metrics>div{padding:18px var(--pad) 16px;min-width:0}
+.metrics>div+div{border-left:1px solid var(--rule)}
+.metrics small{font-size:.9rem;color:#465f71}
+.metrics b{display:block;font-size:1.65rem;line-height:1.36;margin:5px 0 3px;letter-spacing:-.02em}
+.metrics i{font-size:.84em;font-style:normal;font-weight:400;color:#98aaba}
+.metrics em{font-style:normal;color:var(--sub);font-size:.75em}
+.metrics .fine{color:var(--sub)}
+.stack{display:flex;flex-direction:column;gap:var(--gap)}
+.cols,.duo{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:var(--gap)}
+.duo{align-items:stretch;margin-bottom:var(--gap)}
+.duo .spot{order:1}
+.head{min-height:29px;margin-bottom:14px}
+.head h2 svg{color:var(--accent)}
+.link{font-size:.92rem;min-height:34px;color:var(--accent)}
+.spot{background:linear-gradient(115deg,#102b41,#193e52 112%);border:0;color:white;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column}
+.spot:before{content:"";z-index:-1;width:230px;height:230px;border-radius:50%;position:absolute;top:-138px;right:-72px;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#65dcc317 10px 11px)}
+.spot h2{color:#a5ead9;font-size:.95rem}
+.spot .tag{color:#b2f6e6;background:#8fefd41b;box-shadow:0 0 0 1px #99edd138 inset;font-size:.87rem}
+.headline{margin:13px 0 11px}
+.spot .name,.price b{font-size:1.85rem;line-height:1.35;color:white;letter-spacing:-.01em}
+.spot p{color:#e1edf5}
+.price{text-align:right;flex-shrink:0}
+.spot small{font-size:.85rem;color:#bdcfdc}
+.price small{font-weight:580;font-size:.98rem}.price .up{color:#ff9f92}.price .down{color:#8de7c6}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;padding:13px 0 0;border-top:1px solid var(--rule)}
+.head+.triple,.expand>.triple:first-child{margin-top:0;border-top:none;padding-top:0}
+.triple strong{display:block;font-size:1rem;line-height:1.4;margin-top:5px}
+.triple div:nth-child(2){text-align:center}.triple div:last-child{text-align:right}
+.spot .triple{border-color:#ffffff29}
+.warn{display:flex;align-items:flex-start;gap:8px;padding:13px 0 0;margin:15px 0 0;border-top:1px solid #ffffff29;font-size:.9rem;color:#ffd496;line-height:1.6}
+.warn svg{margin-top:3px}
+.actions{display:flex;gap:10px;padding-top:18px;margin-top:auto}
+.primary,.ghost,.mint,.danger{min-height:44px;padding:7px 12px;border-radius:10px;flex:1 1 0}
+.primary{background:var(--accent);color:white;margin-top:15px;min-width:120px}
+.ghost{border:1px solid #cfdbe3}
+.spot .ghost{border:1px solid #aac8d35e;background:#a7bcd00d;color:white}
+.mint{background:#98ecd6;color:#0c3540}.danger{background:#a8393b;color:white}
+.seg{display:flex;border-radius:10px;background:#edf3f5;padding:3px;gap:2px;align-items:stretch}
+.seg button{font-size:.89rem;font-weight:560;color:var(--sub);min-height:32px;min-width:44px;padding:5px 10px;border-radius:7px}
+.seg [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #10304a18}
+.chart{display:flex;flex-direction:column}
+.chart .head{margin-bottom:8px}
+.chart-read strong{font-size:1.45rem;color:var(--ink);letter-spacing:-.02em}
+#when{color:var(--sub);font-size:.88rem}
+.bars{display:flex;flex:1;margin:14px 0 5px;min-height:130px;height:clamp(130px,16vh,182px);align-items:stretch;background:repeating-linear-gradient(to top,#e2eaed 0 1px,transparent 1px 33.33%)}
+.bars button{flex:1;align-items:flex-end;height:auto;min-width:0}
+.bars i{display:block;width:66%;max-width:37px;min-height:2px;align-self:flex-end;border-radius:4px 4px 0 0;background:#b4cbd9}
+.bars [aria-pressed=true] i{background:#008678}
+#pt{font-size:.89rem;margin-top:9px;text-align:center;color:var(--accent);padding:7px;background:#f0f8f6;border-radius:8px}
+.explain{margin-top:13px}.question{color:#006958;padding:11px 13px;background:#ecf8f5;border-radius:8px;font-weight:580}
+.g{border-top:1px solid var(--rule)}
+.key,.group-line{display:grid;grid-template-columns:1.3fr 1fr 1.1fr 1.5fr 15px;min-width:0;column-gap:7px;align-items:center;text-align:left;justify-items:start}
+.key{padding:0 0 8px}.group-line{width:100%;min-height:56px;color:var(--ink);padding:8px 0;font-size:.96rem}
+.key span:nth-child(3),.key span:nth-child(4){justify-self:center}
+.group-line .tag{justify-self:center}
+.group-line b{display:flex;align-items:baseline;gap:5px;justify-self:center}
+.group-line b small{font-weight:500;font-size:.8rem}
+.group-line svg{color:var(--sub)}
+.spark{display:flex;gap:3px;align-items:end;height:26px;width:100%;max-width:64px}
+.spark i{width:16%;max-width:10px;display:block;background:#bdcfdb;border-radius:2px}
+.spark i:last-child{background:var(--accent)}
+.opened .group-line svg{transform:rotate(180deg)}.opened .group-line strong{color:var(--accent)}
+.expand{padding:13px 15px 6px;background:#f3f8f8;border-radius:10px;margin-bottom:15px}
+.expand p.caption{margin:8px 0 9px}
+.stockrow{display:grid;width:100%;grid-template-columns:1.08fr 1.13fr .82fr;text-align:left;gap:8px;border-top:1px solid var(--rule);min-height:64px;padding:9px 0;font-size:.97rem}
+.stockrow small{margin-top:3px}.stockrow span:last-child{text-align:right}
+.prior+.prior,.story+.story{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.prior + p{margin-top:16px}
+.story h3{color:var(--ink)}.story p,.tape p,.tasks p{margin-top:6px}
+.story.strong h3{color:#007162}.story.weak h3{color:#a13c29}
+.caution{background:#fff7e8;color:#87511b;font-size:.94rem;padding:11px;border-radius:9px;margin-top:15px}
+.tape section{display:grid;grid-template-columns:75px 1fr;gap:12px}
+.tape section+section{margin-top:16px}
+time{font-weight:630;font-size:.94rem;color:var(--accent)}
+.tape section>div{border-left:2px solid #d3e6e5;padding-left:13px}
+.tasks label{display:flex;align-items:flex-start;gap:12px;padding:15px 0;cursor:pointer;border-bottom:1px solid var(--rule)}
+.tasks label:first-child{padding-top:0}.tasks label:last-child{padding-bottom:0;border-bottom:none}
+.tasks input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:4px}
+.task{display:block}.tasktitle{display:flex;align-items:baseline;gap:13px}
+.tasks input:checked+.task .tasktitle b{color:var(--accent)}
+.vtable>div{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr;column-gap:3px;text-align:right;font-size:.89rem;padding:9px 0;border-top:1px solid var(--rule)}
+.vtable>div:first-child{font-size:.85rem;color:var(--sub);border-top:0}
+.vtable>div>:first-child{text-align:left}
+.vtable>div>b:last-child{color:var(--accent)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
+.fields label{color:var(--sub);font-size:.9rem;line-height:1.4;min-width:0;display:grid;align-content:end}
+.fields input,.fields select,textarea,#url{display:block;width:100%;min-width:0;height:46px;color:var(--ink);border:1px solid #cfdde3;border-radius:9px;padding:8px 11px;background:#fff;font-size:1rem;line-height:1.5;outline-color:var(--accent)}
+.fields input,.fields select{margin-top:6px}
+.has-select{position:relative}.has-select svg{position:absolute;top:calc(50% - 3px);right:12px;pointer-events:none}
+::placeholder{color:#778e9e}
+textarea{min-height:120px;resize:vertical}
+.note-end{padding-top:10px}.note-end .caption{font-size:.82rem}
+.clear{white-space:nowrap;font-size:.9rem;min-height:40px;color:#a13c29}
+.verdict{font-size:.94rem;padding:11px 13px;margin-top:14px;border-radius:9px;color:var(--sub);background:#eff4f7}
+.verdict b{display:block;margin-bottom:3px}
+.verdict.good{color:#076650;background:#e6f6f1}.verdict.warn,.verdict.flat{color:#984b20;background:#fff1de}
+.search{display:flex;align-items:center;gap:9px;width:100%;padding:8px 13px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.search input{width:100%;min-width:0;font-size:1rem;border:none;outline:none;background:transparent;height:29px}
+.search:focus-within{outline:2px solid var(--accent)}
+.filter{margin:12px 0}
+.empty{padding:16px 0}
+.source{font-size:.94rem;display:block;padding:12px 0}.source+.source{border-top:1px solid var(--rule)}
+footer{padding:24px 0 30px;text-align:center;font-size:.81rem;color:var(--sub)}
+dialog{position:fixed;inset:0;margin:auto;max-width:min(92%,460px);width:100%;height:max-content;max-height:82vh;overflow:auto;border:0;padding:var(--pad);background:white;border-radius:18px;color:var(--ink);box-shadow:0 15px 60px #08172550;z-index:11}
+dialog:not([open]){display:none}dialog::backdrop{background:#0f253a77}
+.dialogHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dialogHead button{width:38px;height:38px;background:var(--paper);border-radius:50%}
+dialog .triple+*{margin-top:15px}dialog .primary{width:100%}#url{margin-top:15px;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:calc(var(--bottom) + env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);opacity:0;pointer-events:none;max-width:92%;width:max-content;padding:8px 16px;font-size:.94rem;color:white;border-radius:10px;background:#132f43;z-index:22}
+#toast.on{opacity:1}
+@media(hover:hover){.link:hover,.group-line:hover,.stockrow:hover,.bars button:hover{background:#f0f8f7}.sbtn:hover,.primary:hover{filter:brightness(.94)}}
+@media(max-width:1050px){
+ :root{--pad:18px;--gap:14px;--bar:64px}
+ nav{gap:16px}nav button{font-size:.9rem}
+ .metrics>div{padding:15px 13px}.metrics b{font-size:1.4rem}.top{gap:9px}
+}
+@media(max-width:950px){
+ :root{--bar:60px;--bottom:64px}
+ nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bottom) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid #dce5ea;background:white;z-index:7;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ nav button{flex-direction:column;gap:3px;font-weight:560;font-size:.84rem}
+ nav button span:last-child{display:none}nav button span:first-of-type,nav svg{display:block}
+ nav button[aria-current]::after{bottom:auto;top:0;left:calc(50% - 14px);width:28px}
+ #datebar{margin-left:auto}
+ .duo,.cols{grid-template-columns:1fr}
+ .duo .spot{order:0}
+ .wrap{width:min(680px,94%)}
+ .metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .metrics>div{grid-column:span 2;padding:14px 16px}
+ .metrics>div:nth-child(-n+2){grid-column:span 3}
+ .metrics>div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .metrics>div:nth-child(3){border-left:none}
+ main{padding-top:20px}
+ .title{margin-bottom:15px}
+ h1{font-size:1.55rem}
+}
+@media(max-width:600px){
+ :root{--pad:16px;--gap:13px;--radius:14px;--bottom:61px;--bar:57px}
+ .wrap{width:calc(100% - 28px)}
+ .brand{gap:7px;font-size:1.07rem}.brand svg{width:29px;height:29px}
+ .sbtn{width:35px;height:37px;padding:0;border:0}.sbtn svg{width:21px;height:21px}
+ .choose{height:37px;font-size:.91rem;gap:5px;padding:0 8px}
+ .top{gap:7px}
+ nav button{font-size:.81rem}
+ .title p{font-size:.97rem;line-height:1.62}
+ h1{font-size:1.42rem}
+ .spot .name,.price b{font-size:1.64rem}
+ .metrics>div{padding:12px}
+ .metrics>div:nth-child(n+3){padding:11px 8px 11px 13px}
+ .metrics b{font-size:1.37rem;margin:3px 0 2px}
+ .metrics .fine{font-size:.79rem}
+ .metrics small{font-size:.86rem;line-height:1.4}
+ .seg button{padding:4px 7px;font-size:.83rem}
+ .group-line,.key{grid-template-columns:1.34fr .87fr 1.2fr 1.56fr 14px;gap:4px}
+ .group-line .tag{font-size:.78rem;padding:4px 5px}
+ .group-line strong{font-size:.92rem}
+ .key{font-size:.77rem}
+ .expand{padding:11px}
+ .group-line b{gap:4px}
+ .spark{gap:2px}
+ .chart .head h2 svg{display:none}
+ .chart .head{gap:5px}
+ .chart .head h2{font-size:1rem}
+ .chart .seg button{font-size:.8rem}
+ .triple strong{font-size:.96rem}
+ .triple small{font-size:.79rem}
+ .vtable>div{font-size:.84rem}
+ .verdict{font-size:.92rem}
+ .tape section{grid-template-columns:64px minmax(0,1fr);gap:8px}
+ .tape time{font-size:.85rem;padding-top:3px}
+ .head{margin-bottom:12px}
+ .head .link{min-height:35px}
+ .block .head h2{gap:6px}
+ .price{max-width:110px}
+ .note-end{align-items:start}
+ .chart .explain{font-size:.95rem}
+}
+@media(max-width:370px){
+ :root{--pad:13px;--gap:11px}
+ .wrap{width:calc(100% - 20px)}
+ .top{gap:5px}.brand{font-size:1rem;gap:5px}.brand svg{width:25px;height:25px}
+ .choose{padding:0 5px;gap:3px;font-size:.86rem}.choose svg:first-child{display:none}
+ .sbtn{width:28px}.sbtn svg{width:19px}
+ #mode{font-size:.75rem;padding:2px 5px}
+ h1{font-size:1.28rem}.title p{font-size:.93rem}
+ .metrics>div,.metrics>div:nth-child(n+3){padding:11px 8px}
+ .metrics>div:nth-child(n+3) b{font-size:1.17rem}
+ .metrics small{font-size:.8rem}
+ .metrics .fine{font-size:.75rem}
+ .triple strong{font-size:.9rem}
+ .chart .seg button{min-width:34px;padding:5px}
+ .key,.group-line{grid-template-columns:1.3fr .7fr 1.4fr 1.6fr 13px}
+ .vtable>div{font-size:.78rem}
+ .price{max-width:88px}
+ .spot .name,.price b{font-size:1.45rem}
+}
+@media print{header,.sbtn,nav,.actions,dialog,.link,.clear,#toast{display:none!important}html,body{background:white}main{padding:0}.wrap{width:100%}.block,.metrics,.spot{break-inside:avoid;box-shadow:none}.cols,.duo{display:block}.spot,.block{margin-bottom:12px}.spot{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+/* Keep the entire observation visible above the mobile navigation on common screens. */
+.spot:before{inset:0 0 auto auto;width:158px;height:92px;border-radius:0;background:radial-gradient(circle at 115px -23px,transparent 115px,#0000 116px);background:repeating-radial-gradient(circle at 115px -23px,transparent 0 10px,#65dcc31a 10px 11px);-webkit-mask-image:radial-gradient(circle at 115px -23px,#000 84px,transparent 115px);mask-image:radial-gradient(circle at 115px -23px,#000 84px,transparent 115px)}
+#main{scroll-margin-top:0}
+.bars button{touch-action:pan-y;cursor:crosshair}
+@media(max-width:600px){
+ :root{--bottom:58px}
+ main{padding-top:16px}
+ .title{margin-bottom:12px}
+ .title p{line-height:1.54;margin-top:6px}
+ .metrics>div,.metrics>div:nth-child(n+3){padding-top:9px;padding-bottom:9px}
+ .headline{margin:10px 0 8px}
+ .spot .triple{margin-top:10px;padding-top:9px}
+ .spot .triple strong{margin-top:3px}
+ .warn{margin-top:10px;padding-top:9px}
+ .actions{padding-top:13px}
+ .spot p{line-height:1.57}
+ .spot{padding-top:14px;padding-bottom:14px}
+ .primary,.ghost,.danger,.mint{min-height:44px}
+ .stockrow b{font-size:.95rem}
+}
+@media(max-width:370px){
+ .group-line,.key{grid-template-columns:minmax(0,1.3fr) minmax(0,.72fr) minmax(0,1.4fr) minmax(0,1.6fr) 15px}
+ .group-line>*{min-width:0}
+ .spark{gap:1px}
+ .group-line .tag{font-size:.75rem;padding:4px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="复盘工作台 · 互动模拟">
+<meta property="og:description" content="从量能变化到次日预案，切换 20 个虚构样本日，逐项查看和核对。">
+<meta name="theme-color" content="#132e46">
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="top wrap">
+<button class="brand" type="button" data-go="0" aria-label="复盘工作台总览">
+<svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#132e46"/><path fill="#61dfbe" d="M8 23l6-6v12H8zm8-7 6-6v19h-6z"/><path fill="white" d="M24 16l6-6v19h-6z"/></svg>
+<span>复盘工作台</span></button>
+<span id="mode"></span>
+<div id="datebar"></div>
+<button type="button" class="sbtn" id="share" aria-label="转发当前页面" title="转发当前页面" hidden></button>
+<nav id="nav" aria-label="复盘页面"></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"><section class="block">请在浏览器中打开网页以使用交互功能。<noscript>当前浏览器未启用 JavaScript。</noscript></section></main>
+<footer class="wrap" id="foot"></footer>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><button type="button" data-dialog="close" aria-label="关闭"></button></div><div id="dialogBody"></div></dialog>
+<div role="status" id="toast"></div>
+<script id="daily" type="application/json">{"mode":"demo","days":[{"id":"sim-01","date":"第 01 日","short":"第 01 日","next":"第 2 日","second":"第 3 日","version":"模拟案例","story":{"headline":"首日分化，星桥起始样本","lede":"星桥组封板 — → 3 只，占封板池 60%。雾谷组现有 1 只，最高 1 板。","order":"首日没有更早的样本，暂不判断转移。","main":"星桥组居前","height":"暂时没有足够的三进四记录。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"首个样本只展示当日数值。","reason":"未封板 5 只，上涨 2 只，中位 -1.30%。","question":"星桥 B1 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","仅有首日记录，晋级 0 只，首板 3 只。尚无连续晋级。"],["谁先动","星桥 B1 比 星桥 B2 早 157 秒封板。"],["未封板同伴的表现","未封板 5 只，上涨 2 只，中位 -1.30%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:42","星桥 B1","唯一观察 · 首板"],["09:31:16","雾谷 C2","市场最高 · 首板"],["09:31:54","棱镜 D4","市场最高 · 首板"],["09:33:19","星桥 B2","市场最高 · 首板"],["09:36:18","星桥 B3","市场最高 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B1 是否晋级到 2 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":12100,"delta":null,"pct":null,"breadth":37.93103448275862,"up":1100,"down":1800,"gain":null,"seals":5,"loss":19,"open":6,"top":1,"before":null,"advanced":null,"base":null,"recent":0,"times":0},"series":[["sim-01",12100,37.93103448275862,1,5,19]],"themes":[{"k":"星桥","stage":"起始样本","n":3,"prev":null,"first":3,"advance":0,"h":1,"dominant":true,"mass":null,"read":"仅有首日记录，晋级 0 只，首板 3 只。尚无连续晋级。 未封板的 5 只中，有 2 只上涨。","hist":[3],"names":["星桥 B1","星桥 B2","星桥 B3"],"focus":true},{"k":"雾谷","stage":"起始样本","n":1,"prev":null,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"仅有首日记录，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[1],"names":["雾谷 C2"],"focus":true},{"k":"棱镜","stage":"起始样本","n":1,"prev":null,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"仅有首日记录，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 4 只上涨。","hist":[1],"names":["棱镜 D4"],"focus":true},{"k":"云帆","stage":"沉寂","n":0,"prev":null,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"仅有首日记录，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[0],"names":[],"focus":true}],"rows":[{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":1,"time":"09:30:42","stage":"起始样本"},{"c":"SIM-C2","n":"雾谷 C2","k":"雾谷","h":1,"time":"09:31:16","stage":"起始样本"},{"c":"SIM-D4","n":"棱镜 D4","k":"棱镜","h":1,"time":"09:31:54","stage":"起始样本"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":1,"time":"09:33:19","stage":"起始样本"},{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":1,"time":"09:36:18","stage":"起始样本"}],"seat":{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":1,"role":"高度延续","stage":"起始样本","first":"09:30:42","last":null,"ratio":"130.0%","order":"5,768 万","cash":"4,436 万","close":null,"pct":10,"why":"组内首封，随后同组有 2 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B2","同组同高度","首板，首封 09:33:19，开板 0 次。"],["雾谷 C2","最高组对照","首板，首封 09:31:16，开板 1 次。"]],"past":[],"peers":["SIM-B2","SIM-B3"],"checks":{"canTake":false,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-02","date":"第 02 日","short":"第 02 日","next":"第 3 日","second":"第 4 日","version":"模拟案例","story":{"headline":"放量普涨，星桥加速扩散","lede":"星桥组封板 3 → 4 只，占封板池 67%。云帆组现有 1 只，最高 1 板。","order":"星桥仍在封板数量前列，较上日增加 1。","main":"星桥组居前","height":"暂时没有足够的三进四记录。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 37.9% 变为 56.6%。","reason":"未封板 4 只，上涨 2 只，中位 0.00%。","question":"星桥 B1 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 4 只，晋级 3 只，首板 1 只。最高 2 板。"],["谁先动","星桥 B1 比 星桥 B2 早 133 秒封板。"],["未封板同伴的表现","未封板 4 只，上涨 2 只，中位 0.00%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:46","星桥 B1","唯一观察 · 2 板"],["09:32:59","星桥 B2","市场最高 · 2 板"],["09:35:16","星桥 B3","市场最高 · 2 板"],["09:36:48","星桥 B6","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B1 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13500,"delta":1400,"pct":11.570247933884298,"breadth":56.55172413793103,"up":1640,"down":1260,"gain":null,"seals":6,"loss":12,"open":5,"top":2,"before":1,"advanced":0,"base":0,"recent":0,"times":0},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12]],"themes":[{"k":"星桥","stage":"主升前期","n":4,"prev":3,"first":1,"advance":3,"h":2,"dominant":true,"mass":null,"read":"封板 3 → 4 只，晋级 3 只，首板 1 只。最高 2 板。 未封板的 4 只中，有 2 只上涨。","hist":[3,4],"names":["星桥 B1","星桥 B2","星桥 B3","星桥 B6"],"focus":true},{"k":"云帆","stage":"试探","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[0,1],"names":["云帆 A4"],"focus":true},{"k":"雾谷","stage":"局部延续","n":1,"prev":1,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 4 只上涨。","hist":[1,1],"names":["雾谷 C3"],"focus":true},{"k":"棱镜","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":1,"time":"09:30:10","stage":"试探"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":2,"time":"09:30:46","stage":"主升前期"},{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":1,"time":"09:31:24","stage":"局部延续"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":2,"time":"09:32:59","stage":"主升前期"},{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":2,"time":"09:35:16","stage":"主升前期"},{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":1,"time":"09:36:48","stage":"主升前期"}],"seat":{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":2,"role":"高度延续","stage":"主升前期","first":"09:30:46","last":null,"ratio":"147.5%","order":"7,015 万","cash":"4,755 万","close":null,"pct":10,"why":"组内首封，随后同组有 3 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B2","同组同高度","2 板，首封 09:32:59，开板 2 次。"]],"past":[["第 01 日","星桥 B1","次日晋级","已满足 · 待补充"]],"peers":["SIM-B2","SIM-B3","SIM-B6"],"checks":{"canTake":false,"min":2,"peer":"固定 3 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2493,2916],["10:29",4320,4955],["11:29",6933,7870],["15:00",12100,13500]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-03","date":"第 03 日","short":"第 03 日","next":"第 4 日","second":"第 5 日","version":"模拟案例","story":{"headline":"放量普涨，星桥加速扩散","lede":"星桥组封板 4 → 5 只，占封板池 63%。云帆组现有 2 只，最高 1 板。","order":"星桥仍在封板数量前列，较上日增加 1。","main":"星桥组居前","height":"暂时没有足够的三进四记录。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 56.6% 变为 66.7%。","reason":"未封板 3 只，上涨 1 只，中位 -2.80%。","question":"星桥 B1 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 4 → 5 只，晋级 2 只，首板 3 只。最高 3 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 3 只，上涨 1 只，中位 -2.80%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:50","星桥 B1","唯一观察 · 3 板"],["09:32:51","星桥 B4","后续同伴 · 首板"],["09:35:24","星桥 B5","后续同伴 · 首板"],["09:38:01","星桥 B6","后续同伴 · 2 板"],["09:41:18","星桥 B7","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B1 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":14700,"delta":1200,"pct":8.88888888888889,"breadth":66.66666666666667,"up":1960,"down":980,"gain":null,"seals":8,"loss":6,"open":4,"top":3,"before":2,"advanced":1,"base":3,"recent":0,"times":0},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6]],"themes":[{"k":"星桥","stage":"主升前期","n":5,"prev":4,"first":3,"advance":2,"h":3,"dominant":true,"mass":null,"read":"封板 4 → 5 只，晋级 2 只，首板 3 只。最高 3 板。 未封板的 3 只中，有 1 只上涨。","hist":[3,4,5],"names":["星桥 B1","星桥 B6","星桥 B4","星桥 B5","星桥 B7"],"focus":true},{"k":"云帆","stage":"扩散","n":2,"prev":1,"first":2,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 2 只，晋级 0 只，首板 2 只。尚无连续晋级。 未封板的 6 只中，有 4 只上涨。","hist":[0,1,2],"names":["云帆 A2","云帆 A5"],"focus":true},{"k":"棱镜","stage":"回流观察","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[1,0,1],"names":["棱镜 D3"],"focus":true},{"k":"雾谷","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":1,"time":"09:30:06","stage":"扩散"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":3,"time":"09:30:50","stage":"主升前期"},{"c":"SIM-D3","n":"棱镜 D3","k":"棱镜","h":1,"time":"09:31:58","stage":"回流观察"},{"c":"SIM-A5","n":"云帆 A5","k":"云帆","h":1,"time":"09:32:11","stage":"扩散"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":1,"time":"09:32:51","stage":"主升前期"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":1,"time":"09:35:24","stage":"主升前期"},{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":2,"time":"09:38:01","stage":"主升前期"},{"c":"SIM-B7","n":"星桥 B7","k":"星桥","h":1,"time":"09:41:18","stage":"主升前期"}],"seat":{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":3,"role":"高度延续","stage":"主升前期","first":"09:30:50","last":null,"ratio":"162.8%","order":"8,262 万","cash":"5,074 万","close":null,"pct":10,"why":"组内首封，随后同组有 4 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B4","组内时序对照","首板，首封 09:32:51，开板 2 次。"]],"past":[["第 02 日","星桥 B1","次日晋级","已满足 · 待补充"],["第 01 日","星桥 B1","次日晋级","已满足 · 已满足"]],"peers":["SIM-B4","SIM-B5","SIM-B6","SIM-B7"],"checks":{"canTake":false,"min":3,"peer":"固定 4 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2916,3322],["10:29",4955,5542],["11:29",7870,8717],["15:00",13500,14700]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-04","date":"第 04 日","short":"第 04 日","next":"第 5 日","second":"第 6 日","version":"模拟案例","story":{"headline":"放量普涨，星桥高位整理","lede":"星桥组封板 5 → 5 只，占封板池 50%。云帆组现有 3 只，最高 2 板。","order":"星桥仍在封板数量前列，较上日持平。","main":"星桥组居前","height":"近五个样本日，三板晋级四板 1 / 1。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 66.7% 变为 69.0%。","reason":"未封板 5 只，上涨 1 只，中位 -4.10%。","question":"云帆 A2 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 2 → 3 只，晋级 2 只，首板 1 只。最高 2 板。"],["谁先动","云帆 A2 比 云帆 A5 早 314 秒封板。"],["未封板同伴的表现","未封板 5 只，上涨 1 只，中位 -4.10%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:10","云帆 A2","唯一观察 · 2 板"],["09:30:36","星桥 B1","市场最高 · 4 板"],["09:32:29","云帆 A4","后续同伴 · 首板"],["09:35:24","云帆 A5","后续同伴 · 2 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","云帆 A2 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","云帆 A2 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":15200,"delta":500,"pct":3.401360544217687,"breadth":69.04761904761905,"up":2030,"down":910,"gain":null,"seals":10,"loss":4,"open":4,"top":4,"before":3,"advanced":1,"base":2,"recent":1,"times":1},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4]],"themes":[{"k":"星桥","stage":"高位整理","n":5,"prev":5,"first":2,"advance":3,"h":4,"dominant":true,"mass":null,"read":"封板 5 → 5 只，晋级 3 只，首板 2 只。最高 4 板。 未封板的 3 只中，有 2 只上涨。","hist":[3,4,5,5],"names":["星桥 B1","星桥 B5","星桥 B7","星桥 B2","星桥 B8"],"focus":true},{"k":"云帆","stage":"扩散","n":3,"prev":2,"first":1,"advance":2,"h":2,"dominant":false,"mass":null,"read":"封板 2 → 3 只，晋级 2 只，首板 1 只。最高 2 板。 未封板的 5 只中，有 1 只上涨。","hist":[0,1,2,3],"names":["云帆 A2","云帆 A5","云帆 A4"],"focus":true},{"k":"棱镜","stage":"局部延续","n":1,"prev":1,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 3 只上涨。","hist":[1,0,1,1],"names":["棱镜 D3"],"focus":true},{"k":"雾谷","stage":"回流观察","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[1,1,0,1],"names":["雾谷 C1"],"focus":true}],"rows":[{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":2,"time":"09:30:10","stage":"扩散"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":4,"time":"09:30:36","stage":"高位整理"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":1,"time":"09:31:24","stage":"回流观察"},{"c":"SIM-D3","n":"棱镜 D3","k":"棱镜","h":2,"time":"09:31:44","stage":"局部延续"},{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":1,"time":"09:32:29","stage":"扩散"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":1,"time":"09:32:54","stage":"高位整理"},{"c":"SIM-A5","n":"云帆 A5","k":"云帆","h":2,"time":"09:35:24","stage":"扩散"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":2,"time":"09:36:08","stage":"高位整理"},{"c":"SIM-B7","n":"星桥 B7","k":"星桥","h":2,"time":"09:37:30","stage":"高位整理"},{"c":"SIM-B8","n":"星桥 B8","k":"星桥","h":1,"time":"09:40:34","stage":"高位整理"}],"seat":{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":2,"role":"分歧承接","stage":"扩散","first":"09:30:10","last":null,"ratio":"178.1%","order":"9,681 万","cash":"5,437 万","close":null,"pct":10,"why":"组内首封，随后同组有 2 只封板。距最高组 2 板。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["云帆 A5","同组同高度","2 板，首封 09:35:24，开板 2 次。"],["星桥 B1","最高组对照","4 板，首封 09:30:36，开板 1 次。"],["云帆 A4","组内时序对照","首板，首封 09:32:29，开板 0 次。"],["棱镜 D3","同高度对照","2 板，首封 09:31:44，开板 1 次。"]],"past":[["第 03 日","星桥 B1","次日晋级","已满足 · 待补充"],["第 02 日","星桥 B1","次日晋级","已满足 · 已满足"]],"peers":["SIM-A4","SIM-A5"],"checks":{"canTake":true,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3322,3587],["10:29",5542,5426],["11:29",8717,9166],["15:00",14700,15200]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-05","date":"第 05 日","short":"第 05 日","next":"第 6 日","second":"第 7 日","version":"模拟案例","story":{"headline":"缩量分化，云帆加速扩散","lede":"云帆组封板 3 → 4 只，占封板池 50%。星桥组现有 2 只，最高 3 板。","order":"封板分布变化，星桥 5 → 2 只，云帆 3 → 4 只。","main":"云帆组居前","height":"近五个样本日，三板晋级四板 1 / 1。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 69.0% 变为 43.4%。","reason":"未封板 4 只，上涨 2 只，中位 +0.70%。","question":"云帆 A2 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 4 只，晋级 2 只，首板 2 只。最高 3 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 4 只，上涨 2 只，中位 +0.70%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:14","云帆 A2","唯一观察 · 3 板"],["09:32:47","云帆 A3","后续同伴 · 首板"],["09:33:31","星桥 B7","市场最高 · 3 板"],["09:34:14","云帆 A4","后续同伴 · 2 板"],["09:37:33","云帆 A6","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","云帆 A2 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","云帆 A2 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13950,"delta":-1250,"pct":-8.223684210526315,"breadth":43.44827586206897,"up":1260,"down":1640,"gain":null,"seals":8,"loss":13,"open":7,"top":3,"before":4,"advanced":2,"base":6,"recent":1,"times":1},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13]],"themes":[{"k":"云帆","stage":"主升前期","n":4,"prev":3,"first":2,"advance":2,"h":3,"dominant":true,"mass":null,"read":"封板 3 → 4 只，晋级 2 只，首板 2 只。最高 3 板。 未封板的 4 只中，有 2 只上涨。","hist":[0,1,2,3,4],"names":["云帆 A2","云帆 A4","云帆 A3","云帆 A6"],"focus":true},{"k":"星桥","stage":"退潮","n":2,"prev":5,"first":0,"advance":2,"h":3,"dominant":false,"mass":null,"read":"封板 5 → 2 只，晋级 2 只，首板 0 只。最高 3 板。 未封板的 6 只中，有 1 只上涨。","hist":[3,4,5,5,2],"names":["星桥 B7","星桥 B2"],"focus":true},{"k":"雾谷","stage":"扩散","n":2,"prev":1,"first":1,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 2 只，晋级 1 只，首板 1 只。最高 2 板。 未封板的 6 只中，有 3 只上涨。","hist":[1,1,0,1,2],"names":["雾谷 C1","雾谷 C4"],"focus":true},{"k":"棱镜","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[1,0,1,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":3,"time":"09:30:14","stage":"主升前期"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":2,"time":"09:30:44","stage":"退潮"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":2,"time":"09:31:10","stage":"扩散"},{"c":"SIM-A3","n":"云帆 A3","k":"云帆","h":1,"time":"09:32:47","stage":"主升前期"},{"c":"SIM-B7","n":"星桥 B7","k":"星桥","h":3,"time":"09:33:31","stage":"退潮"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":1,"time":"09:33:41","stage":"扩散"},{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":2,"time":"09:34:14","stage":"主升前期"},{"c":"SIM-A6","n":"云帆 A6","k":"云帆","h":1,"time":"09:37:33","stage":"主升前期"}],"seat":{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":3,"role":"高度延续","stage":"主升前期","first":"09:30:14","last":null,"ratio":"189.9%","order":"10,928 万","cash":"5,756 万","close":null,"pct":10,"why":"组内首封，随后同组有 3 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B7","最高组对照","3 板，首封 09:33:31，开板 0 次。"],["云帆 A3","组内时序对照","首板，首封 09:32:47，开板 0 次。"]],"past":[["第 04 日","云帆 A2","次日晋级","已满足 · 已满足"],["第 03 日","星桥 B1","次日晋级","已满足 · 未满足"]],"peers":["SIM-A3","SIM-A4","SIM-A6"],"checks":{"canTake":false,"min":2,"peer":"固定 3 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",3587,2874],["10:29",5426,5120],["11:29",9166,8551],["15:00",15200,13950]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-06","date":"第 06 日","short":"第 06 日","next":"第 7 日","second":"第 8 日","version":"模拟案例","story":{"headline":"缩量分化，雾谷扩散","lede":"雾谷组封板 2 → 3 只，占封板池 50%。云帆组现有 2 只，最高 4 板。","order":"封板分布变化，云帆 4 → 2 只，雾谷 2 → 3 只。","main":"雾谷组居前","height":"近五个样本日，三板晋级四板 2 / 3。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 43.4% 变为 41.9%。","reason":"未封板 5 只，上涨 2 只，中位 -1.30%。","question":"雾谷 C1 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 2 → 3 只，晋级 2 只，首板 1 只。最高 3 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 5 只，上涨 2 只，中位 -1.30%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:00","云帆 A2","市场最高 · 4 板"],["09:31:14","雾谷 C1","唯一观察 · 3 板"],["09:33:56","雾谷 C4","后续同伴 · 2 板"],["09:35:24","雾谷 C5","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","雾谷 C1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","雾谷 C1 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13300,"delta":-650,"pct":-4.659498207885305,"breadth":41.92439862542955,"up":1220,"down":1690,"gain":null,"seals":6,"loss":18,"open":8,"top":4,"before":3,"advanced":2,"base":5,"recent":2,"times":3},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18]],"themes":[{"k":"雾谷","stage":"扩散","n":3,"prev":2,"first":1,"advance":2,"h":3,"dominant":true,"mass":null,"read":"封板 2 → 3 只，晋级 2 只，首板 1 只。最高 3 板。 未封板的 5 只中，有 2 只上涨。","hist":[1,0,1,2,3],"names":["雾谷 C1","雾谷 C4","雾谷 C5"],"focus":true},{"k":"云帆","stage":"退潮","n":2,"prev":4,"first":0,"advance":2,"h":4,"dominant":false,"mass":null,"read":"封板 4 → 2 只，晋级 2 只，首板 0 只。最高 4 板。 未封板的 6 只中，有 2 只上涨。","hist":[1,2,3,4,2],"names":["云帆 A2","云帆 A6"],"focus":true},{"k":"星桥","stage":"退潮","n":1,"prev":2,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[4,5,5,2,1],"names":["星桥 B3"],"focus":true},{"k":"棱镜","stage":"沉寂","n":0,"prev":0,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 0 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[0,1,1,0,0],"names":[],"focus":false}],"rows":[{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":4,"time":"09:30:00","stage":"退潮"},{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":1,"time":"09:30:34","stage":"退潮"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":3,"time":"09:31:14","stage":"扩散"},{"c":"SIM-A6","n":"云帆 A6","k":"云帆","h":2,"time":"09:32:19","stage":"退潮"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":2,"time":"09:33:56","stage":"扩散"},{"c":"SIM-C5","n":"雾谷 C5","k":"雾谷","h":1,"time":"09:35:24","stage":"扩散"}],"seat":{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":3,"role":"主线前排","stage":"扩散","first":"09:31:14","last":null,"ratio":"201.4%","order":"12,304 万","cash":"6,108 万","close":null,"pct":10,"why":"组内首封，随后同组有 2 只封板。距最高组 1 板。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["云帆 A2","最高组对照","4 板，首封 09:30:00，开板 0 次。"],["雾谷 C4","组内时序对照","2 板，首封 09:33:56，开板 0 次。"]],"past":[["第 05 日","云帆 A2","次日晋级","未满足 · 待补充"],["第 04 日","云帆 A2","次日晋级","已满足 · 已满足"]],"peers":["SIM-C4","SIM-C5"],"checks":{"canTake":true,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",2874,2873],["10:29",5120,5014],["11:29",8551,7621],["15:00",13950,13300]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-07","date":"第 07 日","short":"第 07 日","next":"第 8 日","second":"第 9 日","version":"模拟案例","story":{"headline":"缩量分化，主线待确认","lede":"雾谷组封板 3 → 2 只，尚未形成集中优势。云帆组现有 1 只，最高 1 板。","order":"雾谷仍在封板数量前列，较上日减少 1。","main":"主线未集中","height":"近五个样本日，三板晋级四板 3 / 4。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 41.9% 变为 30.2%。","reason":"未封板 6 只，上涨 2 只，中位 -3.05%。","question":"雾谷 C1 晋级时，其他成员会一起走强吗？","risk":"同伴不足两只，不能据此确认题材共强。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 2 只，晋级 2 只，首板 0 只。最高 4 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 6 只，上涨 2 只，中位 -3.05%。"],["反证","同伴不足两只，不能据此确认题材共强。"]],"evolution":[["09:31:18","雾谷 C1","唯一观察 · 4 板"],["09:33:51","雾谷 C5","后续同伴 · 2 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","雾谷 C1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","雾谷 C1 是否晋级到 5 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":11900,"delta":-1400,"pct":-10.526315789473685,"breadth":30.16949152542373,"up":890,"down":2060,"gain":null,"seals":4,"loss":22,"open":10,"top":4,"before":4,"advanced":1,"base":4,"recent":3,"times":4},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22]],"themes":[{"k":"雾谷","stage":"分歧","n":2,"prev":3,"first":0,"advance":2,"h":4,"dominant":false,"mass":null,"read":"封板 3 → 2 只，晋级 2 只，首板 0 只。最高 4 板。 未封板的 6 只中，有 2 只上涨。","hist":[0,1,2,3,2],"names":["雾谷 C1","雾谷 C5"],"focus":true},{"k":"云帆","stage":"退潮","n":1,"prev":2,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 4 只上涨。","hist":[2,3,4,2,1],"names":["云帆 A7"],"focus":true},{"k":"棱镜","stage":"试探","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[1,1,0,0,1],"names":["棱镜 D6"],"focus":true},{"k":"星桥","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[5,5,2,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A7","n":"云帆 A7","k":"云帆","h":1,"time":"09:30:06","stage":"退潮"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":4,"time":"09:31:18","stage":"分歧"},{"c":"SIM-D6","n":"棱镜 D6","k":"棱镜","h":1,"time":"09:31:50","stage":"试探"},{"c":"SIM-C5","n":"雾谷 C5","k":"雾谷","h":2,"time":"09:33:51","stage":"分歧"}],"seat":{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":4,"role":"高度延续","stage":"分歧","first":"09:31:18","last":null,"ratio":"210.8%","order":"13,551 万","cash":"6,427 万","close":null,"pct":10,"why":"组内首封，随后同组有 1 只封板。已处在最高组。","risk":["同伴不足两只，不能据此确认题材共强。"]},"compare":[["雾谷 C5","组内时序对照","2 板，首封 09:33:51，开板 1 次。"]],"past":[["第 06 日","雾谷 C1","次日晋级","已满足 · 已满足"],["第 05 日","云帆 A2","次日晋级","未满足 · 未满足"]],"peers":["SIM-C5"],"checks":{"canTake":false,"min":2,"peer":"固定同伴不足两只，不能核验共强。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2873,2689],["10:29",5014,4248],["11:29",7621,6938],["15:00",13300,11900]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-08","date":"第 08 日","short":"第 08 日","next":"第 9 日","second":"第 10 日","version":"模拟案例","story":{"headline":"宽度收窄，封板池为空","lede":"本日保留空观察。下一日先确认是否出现成组启动，再核验量能与涨跌家数。","order":"没有足够的封板样本，不能识别新的承接方向。","main":"封板池为空","height":"近五个样本日，三板晋级四板 2 / 3。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 30.2% 变为 18.9%。","reason":"","question":"下一日能否重新出现成组启动？","risk":"仅记录市场变化。","baseline":"只记录量能和宽度，不沿用前一天的样本。","bull":"出现同方向新增封板，再核对扩散的持续性。","bear":"若仍无封板，继续保留空观察。","logic":[],"evolution":[],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","先看有没有新方向形成队伍。","成组启动 / 局部试探 / 无响应 / 待复核"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"]]},"stats":{"total":10800,"delta":-1100,"pct":-9.243697478991596,"breadth":18.855218855218855,"up":560,"down":2410,"gain":null,"seals":0,"loss":37,"open":9,"top":0,"before":4,"advanced":0,"base":2,"recent":2,"times":3},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37]],"themes":[{"k":"云帆","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[3,4,2,1,0],"names":[],"focus":true},{"k":"星桥","stage":"沉寂","n":0,"prev":0,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 0 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[5,2,1,0,0],"names":[],"focus":false},{"k":"雾谷","stage":"退潮","n":0,"prev":2,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 2 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,2,3,2,0],"names":[],"focus":true},{"k":"棱镜","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,0,0,1,0],"names":[],"focus":true}],"rows":[],"seat":null,"compare":[],"past":[["第 07 日","雾谷 C1","次日未晋级","不适用 · 未满足"],["第 06 日","雾谷 C1","次日晋级","已满足 · 已满足"]],"peers":[],"checks":{"canTake":false,"min":2,"peer":"","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2689,2549],["10:29",4248,3964],["11:29",6938,6404],["15:00",11900,10800]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-09","date":"第 09 日","short":"第 09 日","next":"第 10 日","second":"第 11 日","version":"模拟案例","story":{"headline":"放量普涨，棱镜回流观察","lede":"棱镜组封板 0 → 3 只，占封板池 75%。星桥组现有 1 只，最高 1 板。","order":"前一日空池，先看新方向能否形成队伍。","main":"棱镜组居前","height":"近五个样本日，三板晋级四板 2 / 3。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 18.9% 变为 52.4%。","reason":"未封板 5 只，上涨 2 只，中位 -2.00%。","question":"棱镜 D1 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 0 → 3 只，晋级 0 只，首板 3 只。尚无连续晋级。"],["谁先动","棱镜 D1 比 棱镜 D2 早 120 秒封板。"],["未封板同伴的表现","未封板 5 只，上涨 2 只，中位 -2.00%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:40","星桥 B6","市场最高 · 首板"],["09:31:56","棱镜 D1","唯一观察 · 首板"],["09:33:56","棱镜 D2","市场最高 · 首板"],["09:36:36","棱镜 D3","市场最高 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","棱镜 D1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","棱镜 D1 是否晋级到 2 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":11600,"delta":800,"pct":7.407407407407407,"breadth":52.43055555555556,"up":1510,"down":1370,"gain":null,"seals":4,"loss":18,"open":6,"top":1,"before":0,"advanced":0,"base":0,"recent":2,"times":3},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18]],"themes":[{"k":"棱镜","stage":"回流观察","n":3,"prev":0,"first":3,"advance":0,"h":1,"dominant":true,"mass":null,"read":"封板 0 → 3 只，晋级 0 只，首板 3 只。尚无连续晋级。 未封板的 5 只中，有 2 只上涨。","hist":[0,0,1,0,3],"names":["棱镜 D1","棱镜 D2","棱镜 D3"],"focus":true},{"k":"星桥","stage":"试探","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[2,1,0,0,1],"names":["星桥 B6"],"focus":true},{"k":"云帆","stage":"沉寂","n":0,"prev":0,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 0 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[4,2,1,0,0],"names":[],"focus":false},{"k":"雾谷","stage":"沉寂","n":0,"prev":0,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 0 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[2,3,2,0,0],"names":[],"focus":false}],"rows":[{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":1,"time":"09:30:40","stage":"试探"},{"c":"SIM-D1","n":"棱镜 D1","k":"棱镜","h":1,"time":"09:31:56","stage":"回流观察"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":1,"time":"09:33:56","stage":"回流观察"},{"c":"SIM-D3","n":"棱镜 D3","k":"棱镜","h":1,"time":"09:36:36","stage":"回流观察"}],"seat":{"c":"SIM-D1","n":"棱镜 D1","k":"棱镜","h":1,"role":"高度延续","stage":"回流观察","first":"09:31:56","last":null,"ratio":"52.5%","order":"3,746 万","cash":"7,142 万","close":null,"pct":10,"why":"组内首封，随后同组有 2 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["棱镜 D2","同组同高度","首板，首封 09:33:56，开板 0 次。"],["星桥 B6","最高组对照","首板，首封 09:30:40，开板 0 次。"]],"past":[["第 08 日","空池","无待验对象","— · —"],["第 07 日","雾谷 C1","次日未晋级","不适用 · 未满足"]],"peers":["SIM-D2","SIM-D3"],"checks":{"canTake":false,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2549,2390],["10:29",3964,4373],["11:29",6404,6995],["15:00",10800,11600]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-10","date":"第 10 日","short":"第 10 日","next":"第 11 日","second":"第 12 日","version":"模拟案例","story":{"headline":"放量普涨，棱镜加速扩散","lede":"棱镜组封板 3 → 5 只，占封板池 71%。云帆组现有 1 只，最高 1 板。","order":"棱镜仍在封板数量前列，较上日增加 2。","main":"棱镜组居前","height":"近五个样本日，三板晋级四板 1 / 1。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 52.4% 变为 62.7%。","reason":"未封板 3 只，上涨 2 只，中位 +1.40%。","question":"棱镜 D1 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 5 只，晋级 2 只，首板 3 只。最高 2 板。"],["谁先动","棱镜 D1 比 棱镜 D2 早 167 秒封板。"],["未封板同伴的表现","未封板 3 只，上涨 2 只，中位 +1.40%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:31:42","棱镜 D1","唯一观察 · 2 板"],["09:34:29","棱镜 D2","市场最高 · 2 板"],["09:36:18","棱镜 D4","后续同伴 · 首板"],["09:39:07","棱镜 D5","后续同伴 · 首板"],["09:42:48","棱镜 D7","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","棱镜 D1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","棱镜 D1 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":12500,"delta":900,"pct":7.758620689655173,"breadth":62.67123287671233,"up":1830,"down":1090,"gain":null,"seals":7,"loss":10,"open":4,"top":2,"before":1,"advanced":0,"base":0,"recent":1,"times":1},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10]],"themes":[{"k":"棱镜","stage":"主升前期","n":5,"prev":3,"first":3,"advance":2,"h":2,"dominant":true,"mass":null,"read":"封板 3 → 5 只，晋级 2 只，首板 3 只。最高 2 板。 未封板的 3 只中，有 2 只上涨。","hist":[0,1,0,3,5],"names":["棱镜 D1","棱镜 D2","棱镜 D4","棱镜 D5","棱镜 D7"],"focus":true},{"k":"云帆","stage":"试探","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[2,1,0,0,1],"names":["云帆 A3"],"focus":true},{"k":"雾谷","stage":"试探","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[3,2,0,0,1],"names":["雾谷 C7"],"focus":true},{"k":"星桥","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[1,0,0,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A3","n":"云帆 A3","k":"云帆","h":1,"time":"09:30:02","stage":"试探"},{"c":"SIM-C7","n":"雾谷 C7","k":"雾谷","h":1,"time":"09:31:18","stage":"试探"},{"c":"SIM-D1","n":"棱镜 D1","k":"棱镜","h":2,"time":"09:31:42","stage":"主升前期"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":2,"time":"09:34:29","stage":"主升前期"},{"c":"SIM-D4","n":"棱镜 D4","k":"棱镜","h":1,"time":"09:36:18","stage":"主升前期"},{"c":"SIM-D5","n":"棱镜 D5","k":"棱镜","h":1,"time":"09:39:07","stage":"主升前期"},{"c":"SIM-D7","n":"棱镜 D7","k":"棱镜","h":1,"time":"09:42:48","stage":"主升前期"}],"seat":{"c":"SIM-D1","n":"棱镜 D1","k":"棱镜","h":2,"role":"高度延续","stage":"主升前期","first":"09:31:42","last":null,"ratio":"66.9%","order":"4,993 万","cash":"7,461 万","close":null,"pct":10,"why":"组内首封，随后同组有 4 只封板。已处在最高组。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["棱镜 D2","同组同高度","2 板，首封 09:34:29，开板 2 次。"]],"past":[["第 09 日","棱镜 D1","次日晋级","已满足 · 待补充"],["第 08 日","空池","无待验对象","— · —"]],"peers":["SIM-D2","SIM-D4","SIM-D5","SIM-D7"],"checks":{"canTake":false,"min":3,"peer":"固定 4 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2390,2700],["10:29",4373,4463],["11:29",6995,7663],["15:00",11600,12500]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-11","date":"第 11 日","short":"第 11 日","next":"第 12 日","second":"第 13 日","version":"模拟案例","story":{"headline":"放量普涨，棱镜加速扩散","lede":"棱镜组封板 5 → 6 只，占封板池 55%。雾谷组现有 2 只，最高 2 板。","order":"棱镜仍在封板数量前列，较上日增加 1。","main":"棱镜组居前","height":"暂时没有足够的三进四记录。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 62.7% 变为 67.2%。","reason":"未封板 2 只，上涨 1 只，中位 -1.40%。","question":"棱镜 D2 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 5 → 6 只，晋级 4 只，首板 2 只。最高 3 板。"],["谁先动","棱镜 D1 更早封板，不能据此把观察股记为先手。"],["未封板同伴的表现","未封板 2 只，上涨 1 只，中位 -1.40%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:31:46","棱镜 D1","市场最高 · 3 板"],["09:34:09","棱镜 D2","唯一观察 · 3 板"],["09:37:20","棱镜 D4","后续同伴 · 2 板"],["09:37:41","棱镜 D5","后续同伴 · 2 板"],["09:40:28","棱镜 D6","后续同伴 · 首板"],["09:44:36","棱镜 D8","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","棱镜 D2 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","棱镜 D2 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":14400,"delta":1900,"pct":15.2,"breadth":67.23549488054607,"up":1970,"down":960,"gain":null,"seals":11,"loss":5,"open":3,"top":3,"before":2,"advanced":2,"base":2,"recent":0,"times":0},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5]],"themes":[{"k":"棱镜","stage":"主升前期","n":6,"prev":5,"first":2,"advance":4,"h":3,"dominant":true,"mass":null,"read":"封板 5 → 6 只，晋级 4 只，首板 2 只。最高 3 板。 未封板的 2 只中，有 1 只上涨。","hist":[1,0,3,5,6],"names":["棱镜 D1","棱镜 D2","棱镜 D4","棱镜 D5","棱镜 D6","棱镜 D8"],"focus":true},{"k":"雾谷","stage":"扩散","n":2,"prev":1,"first":1,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 2 只，晋级 1 只，首板 1 只。最高 2 板。 未封板的 6 只中，有 3 只上涨。","hist":[2,0,0,1,2],"names":["雾谷 C7","雾谷 C8"],"focus":true},{"k":"星桥","stage":"回流观察","n":2,"prev":0,"first":2,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 2 只，晋级 0 只，首板 2 只。尚无连续晋级。 未封板的 6 只中，有 3 只上涨。","hist":[0,0,1,0,2],"names":["星桥 B1","星桥 B4"],"focus":true},{"k":"云帆","stage":"局部延续","n":1,"prev":1,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 4 只上涨。","hist":[1,0,0,1,1],"names":["云帆 A3"],"focus":true}],"rows":[{"c":"SIM-A3","n":"云帆 A3","k":"云帆","h":2,"time":"09:30:06","stage":"局部延续"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":1,"time":"09:30:46","stage":"回流观察"},{"c":"SIM-C7","n":"雾谷 C7","k":"雾谷","h":2,"time":"09:31:22","stage":"扩散"},{"c":"SIM-D1","n":"棱镜 D1","k":"棱镜","h":3,"time":"09:31:46","stage":"主升前期"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":1,"time":"09:33:07","stage":"回流观察"},{"c":"SIM-C8","n":"雾谷 C8","k":"雾谷","h":1,"time":"09:33:33","stage":"扩散"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":3,"time":"09:34:09","stage":"主升前期"},{"c":"SIM-D4","n":"棱镜 D4","k":"棱镜","h":2,"time":"09:37:20","stage":"主升前期"},{"c":"SIM-D5","n":"棱镜 D5","k":"棱镜","h":2,"time":"09:37:41","stage":"主升前期"},{"c":"SIM-D6","n":"棱镜 D6","k":"棱镜","h":1,"time":"09:40:28","stage":"主升前期"},{"c":"SIM-D8","n":"棱镜 D8","k":"棱镜","h":1,"time":"09:44:36","stage":"主升前期"}],"seat":{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":3,"role":"高度延续","stage":"主升前期","first":"09:34:09","last":null,"ratio":"85.0%","order":"6,713 万","cash":"7,901 万","close":null,"pct":10,"why":"较组内首封晚 143 秒，随后同组有 4 只封板。已处在最高组。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["棱镜 D1","同组同高度","3 板，首封 09:31:46，开板 2 次。"]],"past":[["第 10 日","棱镜 D1","次日晋级","已满足 · 待补充"],["第 09 日","棱镜 D1","次日晋级","已满足 · 已满足"]],"peers":["SIM-D1","SIM-D4","SIM-D5","SIM-D6","SIM-D8"],"checks":{"canTake":false,"min":3,"peer":"固定 5 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",2700,3254],["10:29",4463,5285],["11:29",7663,8251],["15:00",12500,14400]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-12","date":"第 12 日","short":"第 12 日","next":"第 13 日","second":"第 14 日","version":"模拟案例","story":{"headline":"放量普涨，主线待确认","lede":"棱镜组封板 6 → 3 只，尚未形成集中优势。星桥组现有 3 只，最高 2 板。","order":"棱镜仍在封板数量前列，较上日减少 3。","main":"主线未集中","height":"近五个样本日，三板晋级四板 1 / 2。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 67.2% 变为 64.0%。","reason":"未封板 5 只，上涨 3 只，中位 +1.50%。","question":"星桥 B1 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 2 → 3 只，晋级 2 只，首板 1 只。最高 2 板。"],["谁先动","星桥 B1 比 星桥 B4 早 117 秒封板。"],["未封板同伴的表现","未封板 5 只，上涨 3 只，中位 +1.50%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:30:50","星桥 B1","唯一观察 · 2 板"],["09:31:54","棱镜 D2","市场最高 · 4 板"],["09:32:47","星桥 B4","后续同伴 · 2 板"],["09:35:16","星桥 B5","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B1 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":15100,"delta":700,"pct":4.861111111111111,"breadth":64.04109589041096,"up":1870,"down":1050,"gain":null,"seals":9,"loss":9,"open":4,"top":4,"before":3,"advanced":2,"base":6,"recent":1,"times":2},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9]],"themes":[{"k":"棱镜","stage":"退潮","n":3,"prev":6,"first":1,"advance":2,"h":4,"dominant":false,"mass":null,"read":"封板 6 → 3 只，晋级 2 只，首板 1 只。最高 4 板。 未封板的 5 只中，有 2 只上涨。","hist":[0,3,5,6,3],"names":["棱镜 D2","棱镜 D6","棱镜 D3"],"focus":true},{"k":"星桥","stage":"扩散","n":3,"prev":2,"first":1,"advance":2,"h":2,"dominant":false,"mass":null,"read":"封板 2 → 3 只，晋级 2 只，首板 1 只。最高 2 板。 未封板的 5 只中，有 3 只上涨。","hist":[0,1,0,2,3],"names":["星桥 B1","星桥 B4","星桥 B5"],"focus":true},{"k":"雾谷","stage":"局部延续","n":2,"prev":2,"first":0,"advance":2,"h":3,"dominant":false,"mass":null,"read":"封板 2 → 2 只，晋级 2 只，首板 0 只。最高 3 板。 未封板的 6 只中，有 2 只上涨。","hist":[0,0,1,2,2],"names":["雾谷 C7","雾谷 C8"],"focus":true},{"k":"云帆","stage":"局部延续","n":1,"prev":1,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[0,0,1,1,1],"names":["云帆 A5"],"focus":true}],"rows":[{"c":"SIM-A5","n":"云帆 A5","k":"云帆","h":1,"time":"09:30:00","stage":"局部延续"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":2,"time":"09:30:50","stage":"扩散"},{"c":"SIM-C7","n":"雾谷 C7","k":"雾谷","h":3,"time":"09:31:08","stage":"局部延续"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":4,"time":"09:31:54","stage":"退潮"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":2,"time":"09:32:47","stage":"扩散"},{"c":"SIM-C8","n":"雾谷 C8","k":"雾谷","h":2,"time":"09:33:13","stage":"局部延续"},{"c":"SIM-D3","n":"棱镜 D3","k":"棱镜","h":1,"time":"09:34:04","stage":"退潮"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":1,"time":"09:35:16","stage":"扩散"},{"c":"SIM-D6","n":"棱镜 D6","k":"棱镜","h":2,"time":"09:37:10","stage":"退潮"}],"seat":{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":2,"role":"分歧承接","stage":"扩散","first":"09:30:50","last":null,"ratio":"86.7%","order":"6,885 万","cash":"7,945 万","close":null,"pct":10,"why":"组内首封，随后同组有 2 只封板。距最高组 2 板。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["星桥 B4","同组同高度","2 板，首封 09:32:47，开板 2 次。"],["棱镜 D2","最高组对照","4 板，首封 09:31:54，开板 0 次。"]],"past":[["第 11 日","棱镜 D2","次日晋级","未满足 · 待补充"],["第 10 日","棱镜 D1","次日晋级","已满足 · 未满足"]],"peers":["SIM-B4","SIM-B5"],"checks":{"canTake":true,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3254,3564],["10:29",5285,5693],["11:29",8251,8803],["15:00",14400,15100]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-13","date":"第 13 日","short":"第 13 日","next":"第 14 日","second":"第 15 日","version":"模拟案例","story":{"headline":"缩量分化，星桥加速扩散","lede":"星桥组封板 3 → 5 只，占封板池 56%。棱镜组现有 2 只，最高 2 板。","order":"封板分布变化，棱镜 3 → 2 只，星桥 3 → 5 只。","main":"星桥组居前","height":"近五个样本日，三板晋级四板 2 / 3。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 64.0% 变为 44.5%。","reason":"未封板 3 只，上涨 2 只，中位 +0.70%。","question":"星桥 B1 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 5 只，晋级 3 只，首板 2 只。最高 3 板。"],["谁先动","星桥 B1 比 星桥 B4 早 316 秒封板。"],["未封板同伴的表现","未封板 3 只，上涨 2 只，中位 +0.70%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:30:36","星桥 B1","唯一观察 · 3 板"],["09:31:12","雾谷 C7","市场最高 · 4 板"],["09:32:50","星桥 B2","后续同伴 · 首板"],["09:35:52","星桥 B4","后续同伴 · 3 板"],["09:38:42","星桥 B6","后续同伴 · 首板"],["09:38:43","星桥 B5","后续同伴 · 2 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B1 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":14800,"delta":-300,"pct":-1.9867549668874172,"breadth":44.48275862068966,"up":1290,"down":1610,"gain":null,"seals":9,"loss":13,"open":6,"top":4,"before":4,"advanced":3,"base":6,"recent":2,"times":3},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13]],"themes":[{"k":"星桥","stage":"主升前期","n":5,"prev":3,"first":2,"advance":3,"h":3,"dominant":true,"mass":null,"read":"封板 3 → 5 只，晋级 3 只，首板 2 只。最高 3 板。 未封板的 3 只中，有 2 只上涨。","hist":[1,0,2,3,5],"names":["星桥 B1","星桥 B4","星桥 B5","星桥 B2","星桥 B6"],"focus":true},{"k":"棱镜","stage":"分歧","n":2,"prev":3,"first":1,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 3 → 2 只，晋级 1 只，首板 1 只。最高 2 板。 未封板的 6 只中，有 3 只上涨。","hist":[3,5,6,3,2],"names":["棱镜 D3","棱镜 D5"],"focus":true},{"k":"雾谷","stage":"退潮","n":1,"prev":2,"first":0,"advance":1,"h":4,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 1 只，首板 0 只。最高 4 板。 未封板的 7 只中，有 4 只上涨。","hist":[0,1,2,2,1],"names":["雾谷 C7"],"focus":true},{"k":"云帆","stage":"局部延续","n":1,"prev":1,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 3 只上涨。","hist":[0,1,1,1,1],"names":["云帆 A5"],"focus":true}],"rows":[{"c":"SIM-A5","n":"云帆 A5","k":"云帆","h":2,"time":"09:30:04","stage":"局部延续"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":3,"time":"09:30:36","stage":"主升前期"},{"c":"SIM-C7","n":"雾谷 C7","k":"雾谷","h":4,"time":"09:31:12","stage":"退潮"},{"c":"SIM-D3","n":"棱镜 D3","k":"棱镜","h":2,"time":"09:31:44","stage":"分歧"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":1,"time":"09:32:50","stage":"主升前期"},{"c":"SIM-D5","n":"棱镜 D5","k":"棱镜","h":1,"time":"09:33:56","stage":"分歧"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":3,"time":"09:35:52","stage":"主升前期"},{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":1,"time":"09:38:42","stage":"主升前期"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":2,"time":"09:38:43","stage":"主升前期"}],"seat":{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":3,"role":"主线前排","stage":"主升前期","first":"09:30:36","last":null,"ratio":"98.4%","order":"8,132 万","cash":"8,264 万","close":null,"pct":10,"why":"组内首封，随后同组有 4 只封板。距最高组 1 板。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["星桥 B4","同组同高度","3 板，首封 09:35:52，开板 1 次。"],["雾谷 C7","最高组对照","4 板，首封 09:31:12，开板 2 次。"],["星桥 B2","组内时序对照","首板，首封 09:32:50，开板 0 次。"]],"past":[["第 12 日","星桥 B1","次日晋级","已满足 · 待补充"],["第 11 日","棱镜 D2","次日晋级","未满足 · 未满足"]],"peers":["SIM-B2","SIM-B4","SIM-B6","SIM-B5"],"checks":{"canTake":true,"min":3,"peer":"固定 4 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3564,3049],["10:29",5693,5284],["11:29",8803,8776],["15:00",15100,14800]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-14","date":"第 14 日","short":"第 14 日","next":"第 15 日","second":"第 16 日","version":"模拟案例","story":{"headline":"缩量分化，星桥分歧","lede":"星桥组封板 5 → 3 只，占封板池 60%。棱镜组现有 1 只，最高 2 板。","order":"星桥仍在封板数量前列，较上日减少 2。","main":"星桥组居前","height":"近五个样本日，三板晋级四板 4 / 5。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 44.5% 变为 35.8%。","reason":"未封板 5 只，上涨 2 只，中位 -3.40%。","question":"星桥 B2 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 5 → 3 只，晋级 3 只，首板 0 只。最高 4 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 5 只，上涨 2 只，中位 -3.40%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:40","星桥 B1","市场最高 · 4 板"],["09:33:23","星桥 B2","唯一观察 · 2 板"],["09:34:50","星桥 B4","市场最高 · 4 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B2 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B2 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13900,"delta":-900,"pct":-6.081081081081081,"breadth":35.83617747440273,"up":1050,"down":1880,"gain":null,"seals":5,"loss":15,"open":9,"top":4,"before":4,"advanced":2,"base":6,"recent":4,"times":5},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15]],"themes":[{"k":"星桥","stage":"分歧","n":3,"prev":5,"first":0,"advance":3,"h":4,"dominant":true,"mass":null,"read":"封板 5 → 3 只，晋级 3 只，首板 0 只。最高 4 板。 未封板的 5 只中，有 2 只上涨。","hist":[0,2,3,5,3],"names":["星桥 B1","星桥 B4","星桥 B2"],"focus":true},{"k":"棱镜","stage":"退潮","n":1,"prev":2,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 3 只上涨。","hist":[5,6,3,2,1],"names":["棱镜 D5"],"focus":true},{"k":"雾谷","stage":"局部延续","n":1,"prev":1,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 3 只上涨。","hist":[1,2,2,1,1],"names":["雾谷 C3"],"focus":true},{"k":"云帆","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,1,1,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":4,"time":"09:30:40","stage":"分歧"},{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":1,"time":"09:31:18","stage":"局部延续"},{"c":"SIM-D5","n":"棱镜 D5","k":"棱镜","h":2,"time":"09:31:56","stage":"退潮"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":2,"time":"09:33:23","stage":"分歧"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":4,"time":"09:34:50","stage":"分歧"}],"seat":{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":2,"role":"主线前排","stage":"分歧","first":"09:33:23","last":null,"ratio":"113.2%","order":"9,852 万","cash":"8,704 万","close":null,"pct":10,"why":"较组内首封晚 163 秒，随后同组有 1 只封板。距最高组 2 板。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B1","最高组对照","4 板，首封 09:30:40，开板 0 次。"],["棱镜 D5","同高度对照","2 板，首封 09:31:56，开板 1 次。"]],"past":[["第 13 日","星桥 B1","次日晋级","已满足 · 已满足"],["第 12 日","星桥 B1","次日晋级","已满足 · 已满足"]],"peers":["SIM-B1","SIM-B4"],"checks":{"canTake":true,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3049,3002],["10:29",5284,5101],["11:29",8776,8382],["15:00",14800,13900]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-15","date":"第 15 日","short":"第 15 日","next":"第 16 日","second":"第 17 日","version":"模拟案例","story":{"headline":"缩量分化，雾谷扩散","lede":"雾谷组封板 1 → 3 只，占封板池 50%。星桥组现有 2 只，最高 3 板。","order":"封板分布变化，星桥 3 → 2 只，雾谷 1 → 3 只。","main":"雾谷组居前","height":"近五个样本日，三板晋级四板 4 / 5。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 35.8% 变为 42.1%。","reason":"未封板 5 只，上涨 2 只，中位 -3.40%。","question":"雾谷 C3 晋级时，其他成员会一起走强吗？","risk":"未封板同伴响应有限，警惕局部抱团。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 1 → 3 只，晋级 1 只，首板 2 只。最高 2 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 5 只，上涨 2 只，中位 -3.40%。"],["反证","未封板同伴响应有限，警惕局部抱团。"]],"evolution":[["09:30:48","星桥 B2","市场最高 · 3 板"],["09:31:14","雾谷 C1","先行同伴 · 首板"],["09:33:55","雾谷 C3","唯一观察 · 2 板"],["09:36:36","雾谷 C4","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","雾谷 C3 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","雾谷 C3 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13500,"delta":-400,"pct":-2.8776978417266186,"breadth":42.12328767123287,"up":1230,"down":1690,"gain":null,"seals":6,"loss":17,"open":8,"top":3,"before":4,"advanced":1,"base":4,"recent":4,"times":5},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17]],"themes":[{"k":"雾谷","stage":"扩散","n":3,"prev":1,"first":2,"advance":1,"h":2,"dominant":true,"mass":null,"read":"封板 1 → 3 只，晋级 1 只，首板 2 只。最高 2 板。 未封板的 5 只中，有 2 只上涨。","hist":[2,2,1,1,3],"names":["雾谷 C3","雾谷 C1","雾谷 C4"],"focus":true},{"k":"星桥","stage":"分歧","n":2,"prev":3,"first":1,"advance":1,"h":3,"dominant":false,"mass":null,"read":"封板 3 → 2 只，晋级 1 只，首板 1 只。最高 3 板。 未封板的 6 只中，有 2 只上涨。","hist":[2,3,5,3,2],"names":["星桥 B2","星桥 B8"],"focus":true},{"k":"云帆","stage":"回流观察","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[1,1,1,0,1],"names":["云帆 A4"],"focus":true},{"k":"棱镜","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[6,3,2,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":1,"time":"09:30:08","stage":"回流观察"},{"c":"SIM-B2","n":"星桥 B2","k":"星桥","h":3,"time":"09:30:48","stage":"分歧"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":1,"time":"09:31:14","stage":"扩散"},{"c":"SIM-B8","n":"星桥 B8","k":"星桥","h":1,"time":"09:33:04","stage":"分歧"},{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":2,"time":"09:33:55","stage":"扩散"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":1,"time":"09:36:36","stage":"扩散"}],"seat":{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":2,"role":"主线前排","stage":"扩散","first":"09:33:55","last":null,"ratio":"128.8%","order":"11,873 万","cash":"9,221 万","close":null,"pct":10,"why":"较组内首封晚 161 秒，随后同组有 1 只封板。距最高组 1 板。","risk":["未封板同伴响应有限，警惕局部抱团。"]},"compare":[["星桥 B2","最高组对照","3 板，首封 09:30:48，开板 1 次。"],["雾谷 C1","组内时序对照","首板，首封 09:31:14，开板 0 次。"]],"past":[["第 14 日","星桥 B2","次日晋级","未满足 · 已满足"],["第 13 日","星桥 B1","次日晋级","已满足 · 已满足"]],"peers":["SIM-C1","SIM-C4"],"checks":{"canTake":true,"min":2,"peer":"固定 2 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3002,3051],["10:29",5101,5090],["11:29",8382,8276],["15:00",13900,13500]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-16","date":"第 16 日","short":"第 16 日","next":"第 17 日","second":"第 18 日","version":"模拟案例","story":{"headline":"缩量分化，雾谷加速扩散","lede":"雾谷组封板 3 → 4 只，占封板池 57%。云帆组现有 1 只，最高 2 板。","order":"雾谷仍在封板数量前列，较上日增加 1。","main":"雾谷组居前","height":"近五个样本日，三板晋级四板 3 / 4。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 42.1% 变为 33.8%。","reason":"未封板 4 只，上涨 3 只，中位 +3.15%。","question":"雾谷 C3 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 3 → 4 只，晋级 3 只，首板 1 只。最高 3 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 4 只，上涨 3 只，中位 +3.15%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:31:18","雾谷 C1","先行同伴 · 2 板"],["09:33:17","雾谷 C3","唯一观察 · 3 板"],["09:35:52","雾谷 C4","后续同伴 · 2 板"],["09:39:26","雾谷 C6","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","雾谷 C3 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","雾谷 C3 是否晋级到 4 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度延续","原已处最高组，核对两日是否继续保持。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":12950,"delta":-550,"pct":-4.074074074074074,"breadth":33.78839590443686,"up":990,"down":1940,"gain":null,"seals":7,"loss":19,"open":7,"top":3,"before":3,"advanced":1,"base":2,"recent":3,"times":4},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17],["sim-16",12950,33.78839590443686,3,7,19]],"themes":[{"k":"雾谷","stage":"主升前期","n":4,"prev":3,"first":1,"advance":3,"h":3,"dominant":true,"mass":null,"read":"封板 3 → 4 只，晋级 3 只，首板 1 只。最高 3 板。 未封板的 4 只中，有 3 只上涨。","hist":[2,1,1,3,4],"names":["雾谷 C3","雾谷 C1","雾谷 C4","雾谷 C6"],"focus":true},{"k":"云帆","stage":"局部延续","n":1,"prev":1,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 3 只上涨。","hist":[1,1,0,1,1],"names":["云帆 A4"],"focus":true},{"k":"星桥","stage":"退潮","n":1,"prev":2,"first":0,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 1 只，首板 0 只。最高 2 板。 未封板的 7 只中，有 3 只上涨。","hist":[3,5,3,2,1],"names":["星桥 B8"],"focus":true},{"k":"棱镜","stage":"回流观察","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 4 只上涨。","hist":[3,2,1,0,1],"names":["棱镜 D2"],"focus":true}],"rows":[{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":2,"time":"09:30:12","stage":"局部延续"},{"c":"SIM-B8","n":"星桥 B8","k":"星桥","h":2,"time":"09:30:40","stage":"退潮"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":2,"time":"09:31:18","stage":"主升前期"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":1,"time":"09:31:52","stage":"回流观察"},{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":3,"time":"09:33:17","stage":"主升前期"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":2,"time":"09:35:52","stage":"主升前期"},{"c":"SIM-C6","n":"雾谷 C6","k":"雾谷","h":1,"time":"09:39:26","stage":"主升前期"}],"seat":{"c":"SIM-C3","n":"雾谷 C3","k":"雾谷","h":3,"role":"高度延续","stage":"主升前期","first":"09:33:17","last":null,"ratio":"137.5%","order":"13,120 万","cash":"9,540 万","close":null,"pct":10,"why":"较组内首封晚 119 秒，随后同组有 2 只封板。已处在最高组。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["雾谷 C1","组内时序对照","2 板，首封 09:31:18，开板 2 次。"]],"past":[["第 15 日","雾谷 C3","次日晋级","已满足 · 已满足"],["第 14 日","星桥 B2","次日晋级","未满足 · 已满足"]],"peers":["SIM-C1","SIM-C4","SIM-C6"],"checks":{"canTake":false,"min":2,"peer":"固定 3 只同伴，至少 2 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"已在最高组，单独跟踪原高度能否持续。"},"volume":[["09:59",3051,3056],["10:29",5090,4623],["11:29",8276,7420],["15:00",13500,12950]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-17","date":"第 17 日","short":"第 17 日","next":"第 18 日","second":"第 19 日","version":"模拟案例","story":{"headline":"缩量分化，雾谷分歧","lede":"雾谷组封板 4 → 3 只，占封板池 43%。棱镜组现有 2 只，最高 2 板。","order":"雾谷仍在封板数量前列，较上日减少 1。","main":"雾谷组居前","height":"近五个样本日，三板晋级四板 2 / 4。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 33.8% 变为 37.3%。","reason":"未封板 6 只，上涨 2 只，中位 -2.35%。","question":"棱镜 D2 晋级时，其他成员会一起走强吗？","risk":"同伴不足两只，不能据此确认题材共强。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 1 → 2 只，晋级 1 只，首板 1 只。最高 2 板。"],["谁先动","没有同组同高度的直接对照。"],["未封板同伴的表现","未封板 6 只，上涨 2 只，中位 -2.35%。"],["反证","同伴不足两只，不能据此确认题材共强。"]],"evolution":[["09:31:22","雾谷 C1","市场最高 · 3 板"],["09:31:56","棱镜 D2","唯一观察 · 2 板"],["09:34:05","雾谷 C4","市场最高 · 3 板"],["09:34:19","棱镜 D6","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","棱镜 D2 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","棱镜 D2 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":12200,"delta":-750,"pct":-5.7915057915057915,"breadth":37.32876712328767,"up":1090,"down":1830,"gain":null,"seals":7,"loss":21,"open":6,"top":3,"before":3,"advanced":2,"base":5,"recent":2,"times":4},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17],["sim-16",12950,33.78839590443686,3,7,19],["sim-17",12200,37.32876712328767,3,7,21]],"themes":[{"k":"雾谷","stage":"分歧","n":3,"prev":4,"first":0,"advance":3,"h":3,"dominant":true,"mass":null,"read":"封板 4 → 3 只，晋级 3 只，首板 0 只。最高 3 板。 未封板的 5 只中，有 2 只上涨。","hist":[1,1,3,4,3],"names":["雾谷 C1","雾谷 C4","雾谷 C6"],"focus":true},{"k":"棱镜","stage":"扩散","n":2,"prev":1,"first":1,"advance":1,"h":2,"dominant":false,"mass":null,"read":"封板 1 → 2 只，晋级 1 只，首板 1 只。最高 2 板。 未封板的 6 只中，有 2 只上涨。","hist":[2,1,0,1,2],"names":["棱镜 D2","棱镜 D6"],"focus":true},{"k":"星桥","stage":"扩散","n":2,"prev":1,"first":2,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 2 只，晋级 0 只，首板 2 只。尚无连续晋级。 未封板的 6 只中，有 1 只上涨。","hist":[5,3,2,1,2],"names":["星桥 B3","星桥 B7"],"focus":true},{"k":"云帆","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 3 只上涨。","hist":[1,0,1,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":1,"time":"09:30:42","stage":"扩散"},{"c":"SIM-C1","n":"雾谷 C1","k":"雾谷","h":3,"time":"09:31:22","stage":"分歧"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":2,"time":"09:31:56","stage":"扩散"},{"c":"SIM-B7","n":"星桥 B7","k":"星桥","h":1,"time":"09:33:02","stage":"扩散"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":3,"time":"09:34:05","stage":"分歧"},{"c":"SIM-D6","n":"棱镜 D6","k":"棱镜","h":1,"time":"09:34:19","stage":"扩散"},{"c":"SIM-C6","n":"雾谷 C6","k":"雾谷","h":2,"time":"09:36:00","stage":"分歧"}],"seat":{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":2,"role":"分歧承接","stage":"扩散","first":"09:31:56","last":null,"ratio":"144.6%","order":"14,195 万","cash":"9,815 万","close":null,"pct":10,"why":"组内首封，随后同组有 1 只封板。距最高组 1 板。","risk":["同伴不足两只，不能据此确认题材共强。"]},"compare":[["雾谷 C1","最高组对照","3 板，首封 09:31:22，开板 1 次。"],["棱镜 D6","组内时序对照","首板，首封 09:34:19，开板 0 次。"],["雾谷 C6","同高度对照","2 板，首封 09:36:00，开板 2 次。"]],"past":[["第 16 日","雾谷 C3","次日未晋级","未满足 · 未满足"],["第 15 日","雾谷 C3","次日晋级","已满足 · 已满足"]],"peers":["SIM-D6"],"checks":{"canTake":true,"min":2,"peer":"固定同伴不足两只，不能核验共强。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",3056,2513],["10:29",4623,4477],["11:29",7420,7113],["15:00",12950,12200]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-18","date":"第 18 日","short":"第 18 日","next":"第 19 日","second":"第 20 日","version":"模拟案例","story":{"headline":"缩量分化，星桥加速扩散","lede":"星桥组封板 2 → 5 只，占封板池 71%。雾谷组现有 1 只，最高 4 板。","order":"封板分布变化，雾谷 3 → 1 只，星桥 2 → 5 只。","main":"星桥组居前","height":"近五个样本日，三板晋级四板 1 / 4。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额下降，上涨占比从 37.3% 变为 35.3%。","reason":"未封板 3 只，上涨 2 只，中位 +1.40%。","question":"星桥 B5 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 2 → 5 只，晋级 2 只，首板 3 只。最高 2 板。"],["谁先动","星桥 B4 更早封板，不能据此把观察股记为先手。"],["未封板同伴的表现","未封板 3 只，上涨 2 只，中位 +1.40%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:30:46","星桥 B3","先行同伴 · 2 板"],["09:31:20","雾谷 C4","市场最高 · 4 板"],["09:33:08","星桥 B4","先行同伴 · 首板"],["09:35:34","星桥 B5","唯一观察 · 首板"],["09:38:40","星桥 B6","后续同伴 · 首板"],["09:42:08","星桥 B7","后续同伴 · 2 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","星桥 B5 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","星桥 B5 是否晋级到 2 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":12000,"delta":-200,"pct":-1.639344262295082,"breadth":35.273972602739725,"up":1030,"down":1890,"gain":null,"seals":7,"loss":23,"open":8,"top":4,"before":3,"advanced":2,"base":4,"recent":1,"times":4},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17],["sim-16",12950,33.78839590443686,3,7,19],["sim-17",12200,37.32876712328767,3,7,21],["sim-18",12000,35.273972602739725,4,7,23]],"themes":[{"k":"星桥","stage":"主升前期","n":5,"prev":2,"first":3,"advance":2,"h":2,"dominant":true,"mass":null,"read":"封板 2 → 5 只，晋级 2 只，首板 3 只。最高 2 板。 未封板的 3 只中，有 2 只上涨。","hist":[3,2,1,2,5],"names":["星桥 B3","星桥 B7","星桥 B4","星桥 B5","星桥 B6"],"focus":true},{"k":"雾谷","stage":"退潮","n":1,"prev":3,"first":0,"advance":1,"h":4,"dominant":false,"mass":null,"read":"封板 3 → 1 只，晋级 1 只，首板 0 只。最高 4 板。 未封板的 7 只中，有 3 只上涨。","hist":[1,3,4,3,1],"names":["雾谷 C4"],"focus":true},{"k":"棱镜","stage":"退潮","n":1,"prev":2,"first":0,"advance":1,"h":3,"dominant":false,"mass":null,"read":"封板 2 → 1 只，晋级 1 只，首板 0 只。最高 3 板。 未封板的 7 只中，有 4 只上涨。","hist":[1,0,1,2,1],"names":["棱镜 D2"],"focus":true},{"k":"云帆","stage":"沉寂","n":0,"prev":0,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 0 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[0,1,1,0,0],"names":[],"focus":false}],"rows":[{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":2,"time":"09:30:46","stage":"主升前期"},{"c":"SIM-C4","n":"雾谷 C4","k":"雾谷","h":4,"time":"09:31:20","stage":"退潮"},{"c":"SIM-D2","n":"棱镜 D2","k":"棱镜","h":3,"time":"09:31:42","stage":"退潮"},{"c":"SIM-B4","n":"星桥 B4","k":"星桥","h":1,"time":"09:33:08","stage":"主升前期"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":1,"time":"09:35:34","stage":"主升前期"},{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":1,"time":"09:38:40","stage":"主升前期"},{"c":"SIM-B7","n":"星桥 B7","k":"星桥","h":2,"time":"09:42:08","stage":"主升前期"}],"seat":{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":1,"role":"首板观察","stage":"主升前期","first":"09:35:34","last":null,"ratio":"35.4%","order":"3,659 万","cash":"10,343 万","close":null,"pct":10,"why":"较组内首封晚 288 秒，随后同组有 2 只封板。距最高组 3 板。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["星桥 B4","同组同高度","首板，首封 09:33:08，开板 2 次。"],["雾谷 C4","最高组对照","4 板，首封 09:31:20，开板 0 次。"],["星桥 B3","组内时序对照","2 板，首封 09:30:46，开板 0 次。"]],"past":[["第 17 日","棱镜 D2","次日晋级","不适用 · 待补充"],["第 16 日","雾谷 C3","次日未晋级","未满足 · 未满足"]],"peers":["SIM-B3","SIM-B4","SIM-B6","SIM-B7"],"checks":{"canTake":true,"min":3,"peer":"固定 4 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",2513,2592],["10:29",4477,4524],["11:29",7113,7116],["15:00",12200,12000]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-19","date":"第 19 日","short":"第 19 日","next":"第 20 日","second":"第 21 日","version":"模拟案例","story":{"headline":"放量普涨，星桥分歧","lede":"星桥组封板 5 → 4 只，占封板池 57%。云帆组现有 2 只，最高 1 板。","order":"星桥仍在封板数量前列，较上日减少 1。","main":"星桥组居前","height":"近五个样本日，三板晋级四板 1 / 5。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 35.3% 变为 56.8%。","reason":"未封板 6 只，上涨 3 只，中位 -0.95%。","question":"云帆 A1 晋级时，其他成员会一起走强吗？","risk":"同伴不足两只，不能据此确认题材共强。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 0 → 2 只，晋级 0 只，首板 2 只。尚无连续晋级。"],["谁先动","云帆 A1 比 云帆 A3 早 139 秒封板。"],["未封板同伴的表现","未封板 6 只，上涨 3 只，中位 -0.95%。"],["反证","同伴不足两只，不能据此确认题材共强。"]],"evolution":[["09:30:12","云帆 A1","唯一观察 · 首板"],["09:32:31","云帆 A3","后续同伴 · 首板"],["09:33:26","星桥 B3","市场最高 · 3 板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","云帆 A1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","云帆 A1 是否晋级到 2 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":13200,"delta":1200,"pct":10,"breadth":56.84931506849315,"up":1660,"down":1260,"gain":null,"seals":7,"loss":14,"open":5,"top":3,"before":4,"advanced":1,"base":4,"recent":1,"times":5},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17],["sim-16",12950,33.78839590443686,3,7,19],["sim-17",12200,37.32876712328767,3,7,21],["sim-18",12000,35.273972602739725,4,7,23],["sim-19",13200,56.84931506849315,3,7,14]],"themes":[{"k":"星桥","stage":"分歧","n":4,"prev":5,"first":1,"advance":3,"h":3,"dominant":true,"mass":null,"read":"封板 5 → 4 只，晋级 3 只，首板 1 只。最高 3 板。 未封板的 4 只中，有 2 只上涨。","hist":[2,1,2,5,4],"names":["星桥 B3","星桥 B5","星桥 B6","星桥 B1"],"focus":true},{"k":"云帆","stage":"初启","n":2,"prev":0,"first":2,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 2 只，晋级 0 只，首板 2 只。尚无连续晋级。 未封板的 6 只中，有 3 只上涨。","hist":[1,1,0,0,2],"names":["云帆 A1","云帆 A3"],"focus":true},{"k":"棱镜","stage":"局部延续","n":1,"prev":1,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 1 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[0,1,2,1,1],"names":["棱镜 D7"],"focus":true},{"k":"雾谷","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[3,4,3,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A1","n":"云帆 A1","k":"云帆","h":1,"time":"09:30:12","stage":"初启"},{"c":"SIM-B1","n":"星桥 B1","k":"星桥","h":1,"time":"09:30:42","stage":"分歧"},{"c":"SIM-D7","n":"棱镜 D7","k":"棱镜","h":1,"time":"09:31:48","stage":"局部延续"},{"c":"SIM-A3","n":"云帆 A3","k":"云帆","h":1,"time":"09:32:31","stage":"初启"},{"c":"SIM-B3","n":"星桥 B3","k":"星桥","h":3,"time":"09:33:26","stage":"分歧"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":2,"time":"09:34:50","stage":"分歧"},{"c":"SIM-B6","n":"星桥 B6","k":"星桥","h":2,"time":"09:37:32","stage":"分歧"}],"seat":{"c":"SIM-A1","n":"云帆 A1","k":"云帆","h":1,"role":"首板观察","stage":"初启","first":"09:30:12","last":null,"ratio":"26.9%","order":"2,713 万","cash":"10,101 万","close":null,"pct":10,"why":"组内首封，随后同组有 1 只封板。距最高组 2 板。","risk":["同伴不足两只，不能据此确认题材共强。"]},"compare":[["云帆 A3","同组同高度","首板，首封 09:32:31，开板 1 次。"],["星桥 B3","最高组对照","3 板，首封 09:33:26，开板 2 次。"],["星桥 B1","同高度对照","首板，首封 09:30:42，开板 1 次。"]],"past":[["第 18 日","星桥 B5","次日晋级","已满足 · 待补充"],["第 17 日","棱镜 D2","次日晋级","不适用 · 未满足"]],"peers":["SIM-A3"],"checks":{"canTake":true,"min":2,"peer":"固定同伴不足两只，不能核验共强。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",2592,2983],["10:29",4524,4712],["11:29",7116,7960],["15:00",12000,13200]],"volHint":"","note":"","sources":[],"verified":""},{"id":"sim-20","date":"第 20 日","short":"第 20 日","next":"第 21 日","second":"第 22 日","version":"模拟案例","story":{"headline":"放量普涨，云帆加速扩散","lede":"云帆组封板 2 → 6 只，占封板池 67%。星桥组现有 2 只，最高 3 板。","order":"封板分布变化，星桥 4 → 2 只，云帆 2 → 6 只。","main":"云帆组居前","height":"近五个样本日，三板晋级四板 1 / 5。个案数量有限。","explain":"模拟案例以封板家数衡量集中度。至少三只、独居第一且占封板池四成，才标为主线。","marketNote":"与前一日相比，成交额上升，上涨占比从 56.8% 变为 69.4%。","reason":"未封板 2 只，上涨 2 只，中位 +5.25%。","question":"云帆 A1 晋级时，其他成员会一起走强吗？","risk":"封板先后只说明顺序，带动性仍需同伴验证。","baseline":"先看前排能否延续，再看新增首板和未封板同伴。","bull":"成交超过前两日同期且上涨多于下跌，再确认同伴是否同步走强。","bear":"若未晋级，撤回连续接力判断。单股走强、同伴回落时，只记个股晋级。","logic":[["为什么关注这个方向","封板 2 → 6 只，晋级 2 只，首板 4 只。最高 2 板。"],["谁先动","云帆 A1 比 云帆 A3 早 240 秒封板。"],["未封板同伴的表现","未封板 2 只，上涨 2 只，中位 +5.25%。"],["反证","封板先后只说明顺序，带动性仍需同伴验证。"]],"evolution":[["09:30:16","云帆 A1","唯一观察 · 2 板"],["09:30:44","星桥 B5","市场最高 · 3 板"],["09:32:49","云帆 A2","后续同伴 · 首板"],["09:34:16","云帆 A3","后续同伴 · 2 板"],["09:36:58","云帆 A4","后续同伴 · 首板"],["09:40:32","云帆 A6","后续同伴 · 首板"],["09:44:09","云帆 A7","后续同伴 · 首板"]],"tests":[["09:25","旧高度反馈","观察上一日最高组是否出现集中补跌。","稳定 / 补跌扩散 / 分化 / 待复核"],["09:35","谁先恢复","云帆 A1 与同组同伴按同一时钟记录。","观察股先动 / 同伴先动 / 单股走强 / 无法区分"],["10:29","量能与广度","按相同时点比较累计额和涨跌家数。","放量普涨 / 放量下跌 / 增量不足 / 待复核"],["11:29","扩散是否延续","记录新增首板与未封板同伴的响应。","新增首板 / 个股孤立 / 组内走弱 / 仍有分歧"],["次日收盘","同组共强","云帆 A1 是否晋级到 3 板，同伴中位是否过线。","晋级且共强 / 仅晋级 / 未晋级 / 缺价待核"],["再下一日","高度接力","核对两日内能否达到至少三板的最高组。","符合 / 未到最高 / 未连续晋级 / 缺价待核"]]},"stats":{"total":15500,"delta":2300,"pct":17.424242424242426,"breadth":69.38775510204081,"up":2040,"down":900,"gain":null,"seals":9,"loss":7,"open":4,"top":3,"before":3,"advanced":1,"base":3,"recent":1,"times":5},"series":[["sim-01",12100,37.93103448275862,1,5,19],["sim-02",13500,56.55172413793103,2,6,12],["sim-03",14700,66.66666666666667,3,8,6],["sim-04",15200,69.04761904761905,4,10,4],["sim-05",13950,43.44827586206897,3,8,13],["sim-06",13300,41.92439862542955,4,6,18],["sim-07",11900,30.16949152542373,4,4,22],["sim-08",10800,18.855218855218855,0,0,37],["sim-09",11600,52.43055555555556,1,4,18],["sim-10",12500,62.67123287671233,2,7,10],["sim-11",14400,67.23549488054607,3,11,5],["sim-12",15100,64.04109589041096,4,9,9],["sim-13",14800,44.48275862068966,4,9,13],["sim-14",13900,35.83617747440273,4,5,15],["sim-15",13500,42.12328767123287,3,6,17],["sim-16",12950,33.78839590443686,3,7,19],["sim-17",12200,37.32876712328767,3,7,21],["sim-18",12000,35.273972602739725,4,7,23],["sim-19",13200,56.84931506849315,3,7,14],["sim-20",15500,69.38775510204081,3,9,7]],"themes":[{"k":"云帆","stage":"主升前期","n":6,"prev":2,"first":4,"advance":2,"h":2,"dominant":true,"mass":null,"read":"封板 2 → 6 只，晋级 2 只，首板 4 只。最高 2 板。 未封板的 2 只中，有 2 只上涨。","hist":[1,0,0,2,6],"names":["云帆 A1","云帆 A3","云帆 A2","云帆 A4","云帆 A6","云帆 A7"],"focus":true},{"k":"星桥","stage":"退潮","n":2,"prev":4,"first":1,"advance":1,"h":3,"dominant":false,"mass":null,"read":"封板 4 → 2 只，晋级 1 只，首板 1 只。最高 3 板。 未封板的 6 只中，有 3 只上涨。","hist":[1,2,5,4,2],"names":["星桥 B5","星桥 B8"],"focus":true},{"k":"雾谷","stage":"回流观察","n":1,"prev":0,"first":1,"advance":0,"h":1,"dominant":false,"mass":null,"read":"封板 0 → 1 只，晋级 0 只，首板 1 只。尚无连续晋级。 未封板的 7 只中，有 2 只上涨。","hist":[4,3,1,0,1],"names":["雾谷 C2"],"focus":true},{"k":"棱镜","stage":"退潮","n":0,"prev":1,"first":0,"advance":0,"h":0,"dominant":false,"mass":null,"read":"封板 1 → 0 只，晋级 0 只，首板 0 只。没有收盘封板。 未封板的 8 只中，有 4 只上涨。","hist":[1,2,1,1,0],"names":[],"focus":true}],"rows":[{"c":"SIM-A1","n":"云帆 A1","k":"云帆","h":2,"time":"09:30:16","stage":"主升前期"},{"c":"SIM-B5","n":"星桥 B5","k":"星桥","h":3,"time":"09:30:44","stage":"退潮"},{"c":"SIM-C2","n":"雾谷 C2","k":"雾谷","h":1,"time":"09:31:20","stage":"回流观察"},{"c":"SIM-A2","n":"云帆 A2","k":"云帆","h":1,"time":"09:32:49","stage":"主升前期"},{"c":"SIM-B8","n":"星桥 B8","k":"星桥","h":1,"time":"09:32:52","stage":"退潮"},{"c":"SIM-A3","n":"云帆 A3","k":"云帆","h":2,"time":"09:34:16","stage":"主升前期"},{"c":"SIM-A4","n":"云帆 A4","k":"云帆","h":1,"time":"09:36:58","stage":"主升前期"},{"c":"SIM-A6","n":"云帆 A6","k":"云帆","h":1,"time":"09:40:32","stage":"主升前期"},{"c":"SIM-A7","n":"云帆 A7","k":"云帆","h":1,"time":"09:44:09","stage":"主升前期"}],"seat":{"c":"SIM-A1","n":"云帆 A1","k":"云帆","h":2,"role":"主线前排","stage":"主升前期","first":"09:30:16","last":null,"ratio":"38.0%","order":"3,960 万","cash":"10,420 万","close":null,"pct":10,"why":"组内首封，随后同组有 5 只封板。距最高组 1 板。","risk":["封板先后只说明顺序，带动性仍需同伴验证。"]},"compare":[["云帆 A3","同组同高度","2 板，首封 09:34:16，开板 0 次。"],["星桥 B5","最高组对照","3 板，首封 09:30:44，开板 2 次。"],["云帆 A2","组内时序对照","首板，首封 09:32:49，开板 1 次。"]],"past":[["第 19 日","云帆 A1","次日晋级","不适用 · 待补充"],["第 18 日","星桥 B5","次日晋级","已满足 · 已满足"]],"peers":["SIM-A2","SIM-A3","SIM-A4","SIM-A6","SIM-A7"],"checks":{"canTake":true,"min":3,"peer":"固定 5 只同伴，至少 3 只有数据。涨幅中位数须高于零且高于剔除观察股后的主板中位数。","height":"连续晋级，两日内达到主板最高且至少三板。并列也算。"},"volume":[["09:59",2983,3658],["10:29",4712,5689],["11:29",7960,9502],["15:00",13200,15500]],"volHint":"","note":"","sources":[],"verified":""}]}</script>
+<script>
+(function(){
+'use strict';
+const logic=(function(){
+// 盘中与次日手工核对，结果始终与只读收盘样本隔离。
+function parse(value,kind) {
+  if(value==null || String(value).trim()==='') return null
+  const str=String(value).trim()
+  if(!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(str)) return NaN
+  const n=Number(str)
+  if(!Number.isFinite(n)) return NaN
+  if(kind==='pct') return Math.abs(n)<=100?n:NaN
+  if(kind==='amount') return n>=0&&n<=1000000?n:NaN
+  if(!Number.isInteger(n)||n<0) return NaN
+  return n<=(kind==='height'?100:9999)?n:NaN
+}
+function median(list){
+  if(!list.length) return null
+  const a=list.slice().sort((x,y)=>x-y)
+  const k=Math.floor(a.length/2)
+  return a.length%2 ? a[k] : (a[k-1]+a[k])/2
+}
+function signed(n,places=1) {
+  return (n>0?'+':'')+n.toFixed(places)
+}
+function terms(day) {
+  const seat=day.byId[day.selected]
+  const peers=seat?day.pool.filter(x=>x.group===seat.group && x.id!==seat.id):[]
+  const count=peers.length
+  return {seat,peers,count,min:Math.max(2,Math.floor(count/2)+1),take:!!seat && seat.h<day.top}
+}
+const verdict=(label,message,tone='idle')=>({label,message,tone})
+const review=message=>verdict('请核对',message,'warn')
+const pending=message=>verdict('待补充',message)
+const passed=message=>verdict('已满足',message,'good')
+const missed=message=>verdict('未满足',message,'flat')
+const skip=message=>verdict('不适用',message,'flat')
+function volume(day,prev,x) {
+  const a=parse(x.vol1,'amount'), b=parse(x.vol2,'amount')
+  const up=parse(x.up,'count'),down=parse(x.down,'count')
+  if([a,b,up,down].some(Number.isNaN)) return review('成交额须为非负数，涨跌家数须为非负整数。')
+  if(a!==null && b!==null && a>b) return review('10:29 的累计额小于 09:59，请核对单位和时刻。')
+  if(!prev) return skip('样本首日缺少前一交易日，无法比较两日同期。')
+  const index=b!==null?1:0, v=index?b:a
+  if(v===null) return pending('填入一个时点的累计额和同刻涨跌家数。')
+  const gap=v-Math.max(day.flow[index],prev.flow[index])
+  const first=(index?'10:29':'09:59')+' 比同期较高值 '+signed(gap,2)+' 亿。'
+  if(up===null||down===null) return pending(first+'还缺同刻涨跌家数。')
+  if(!up&&!down) return review('涨跌家数均为零，无法核对广度。')
+  if(gap>0 && up>down) return passed(first+'放量且上涨占优。')
+  return missed(first+(gap>0 ? (down>up?'放量下跌。':'涨跌持平。') : (up>down?'宽度较好，增量不足。':'量能与广度未共振。')))
+}
+function team(t,x) {
+  const changes=t.peers.map(p=>parse(x['p'+p.id],'pct')).filter(n=>n!==null)
+  const ref=parse(x.benchmark,'pct')
+  if(!t.seat) return skip('当日空池，无同组观察对象。')
+  if(t.count<2) return skip('固定同伴不足两只，不判共强。')
+  if(changes.concat([ref]).some(Number.isNaN)) return review('请填写 −100 到 100 之间的涨跌幅数字，不带百分号。')
+  if(x.promoted==='no') return missed('观察对象未晋级，不能记为同组共强。')
+  if(changes.length<t.min) return pending('已填 '+changes.length+' / '+t.count+' 只，至少需要 '+t.min+' 只有价。')
+  const m=median(changes), intro='同伴中位 '+signed(m,2)+'%。'
+  if(ref===null) return pending(intro+'仍缺剔除观察股的主板中位数。')
+  if(x.promoted!=='yes') return pending(intro+'尚未确认观察股晋级。')
+  return m>Math.max(0,ref) ? passed(intro+'晋级，且同伴中位同时高于零和主板。')
+    : missed(intro+'只记个股晋级，同伴未过线。')
+}
+function height(t,x) {
+  if(!t.seat) return skip('空池不计算高度接力。')
+  const v1=parse(x.top1,'height'),v2=parse(x.top2,'height'), h=t.seat.h
+  const yes=x.promoted==='yes',no=x.promoted==='no',again=x.again==='yes'
+  if(no&&again) return review('次日未晋级与第二日连续晋级冲突。')
+  if([v1,v2].some(Number.isNaN) || (yes&&v1!==null&&v1<h+1) || (again&&v2!==null&&v2<h+2)) return review('最高板填写非负整数，且不能低于已晋级的观察股。')
+  if(no) return missed('次日未晋级，连续性中断。')
+  if(!yes) return pending('先确认下一日是否晋级。')
+  if(!t.take){
+    if(x.again==='no'||v1>h+1||v2>h+2) return missed('未连续两日保持最高。')
+    if(again&&v1===h+1&&v2===h+2) return passed('连续两日保持最高，单记原高度延续。')
+    return pending('原已在最高组，需同时确认两日晋级与两日最高。')
+  }
+  if(v1===h+1 && v1>=3) return passed('次日晋级至 '+v1+' 板，达到当日最高或并列。')
+  if(again&&v2===h+2&&v2>=3) return passed('第二日连续晋级至 '+v2+' 板，达到当日最高或并列。')
+  if(v1===null && h>=2) return pending('先补次日最高板，确认是否已经接到高度。')
+  if(x.again==='no') return missed('次日未接高，随后未连续晋级。')
+  if(again&&v2>h+2) return missed('两日连续晋级，上方仍有更高连板。')
+  return pending('等待第二日连续晋级和最高板记录。')
+}
+function verify(day,prev,x) {
+  const t=terms(day)
+  const result={vol:volume(day,prev,x),team:team(t,x),high:height(t,x),alerts:[]}
+  if(x.step4==='3' && x.promoted==='yes' || ['1','2'].includes(x.step4) && x.promoted==='no') result.alerts.push('收盘手记与晋级记录不一致。')
+  if(x.step4==='2' && result.team.tone==='good' || x.step4==='1' && result.team.tone==='flat' && t.count>=2) result.alerts.push('同组手记与固定名单核算不一致。')
+  if(x.step5==='1' && result.high.tone==='flat' || ['2','3'].includes(x.step5) && result.high.tone==='good') result.alerts.push('高度手记与实际核算不一致。')
+  if(x.step2==='1' && result.vol.tone==='flat' || ['2','3'].includes(x.step2) && result.vol.tone==='good') result.alerts.push('量能手记与时点数据不一致。')
+  return result
+}
+
+return {volume,team,height}
+})();
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
+const data=JSON.parse($('#daily').textContent),demo=data.mode==='demo',days=data.days
+const icons={
+ home:'M3 3h7v9H3z M14 3h7v5h-7z M3 16h7v5H3z M14 12h7v9h-7z',
+ group:'M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5',
+ target:'M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-5 0h5v5',
+ plan:'M5 4h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM8 2v4m8-4v4M4 9h16m-12 6 3 3 5-6',
+ audit:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6M7.5 10l2 2 3.5-4',
+ copy:'M8 8h13v13H8z M16 5V3H3v13h2',close:'M5 5l14 14M19 5 5 19',
+ share:'M7 10l5-6 5 6 M12 4v12 M5 12H3v9h18v-9h-2',
+ chart:'M4 20V10m6 10V4m6 16V8m6 12V2',calendar:'M4 5h16v16H4z M8 3v4m8-4v4 M4 10h16 M8 15h2m4 0h2',
+ warning:'M12 3 2 21h20zM12 9v5m0 3v.4',tick:'M4 12l5 5L20 6',angle:'M6 9l6 6 6-6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l4 2',list:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+ note:'M4 3h16v15l-3 3H4z M8 8h8m-8 4h8m-8 4h5'
+}
+const svg=(name,w=20)=>`<svg viewBox="0 0 24 24" fill="none" width="${w}" height="${w}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`
+const E=v=>String(v==null?'':v).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
+const plus=(n,q=2)=>n==null?'—':(n>0?'+':'')+fmt(n,q),tone=n=>n>0?'up':n<0?'down':''
+const fmt=(n,q=0)=>n==null||!Number.isFinite(+n)?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:q,maximumFractionDigits:q})
+const board=h=>h===1?'首板':h?h+' 板':'未封板',row=(left,right,cls='')=>`<div class="row ${cls}">${left}${right}</div>`
+const tag=(v,c='')=>`<span class="tag ${c}">${E(v)}</span>`
+const para=(v,c='')=>v?`<p class="${c}">${E(v)}</p>`:''
+const act=(i,label,c='link')=>`<button class="${c}" type="button" data-go="${i}">${E(label)}</button>`
+const box=(label,content,icon='',right='',cls='')=>`<section class="block ${cls}">${label?row(`<h2>${icon?svg(icon,19):''}${E(label)}</h2>`,right,'head'):''}${content}</section>`
+const tabs=[['home','总览','收盘总览'],['group','题材','题材与高度'],['target','单股','单股证据'],['plan','预案','次日预案'],['audit','核对','数据核对']]
+const root=$('#main')
+const seg=(items,chosen,key)=>`<div class="seg">${items.map((x,j)=>`<button type="button" data-${key}="${j}" aria-pressed="${chosen===j}">${E(x)}</button>`).join('')}</div>`
+const trip=items=>`<div class="triple">${items.map(([a,b])=>`<div><small>${E(a)}</small><strong>${E(b)}</strong></div>`).join('')}</div>`
+const info=(t,v,css='')=>v?`<div class="story ${css}"><h3>${E(t)}</h3>${para(v)}</div>`:''
+const list=(a=[])=>a.map(t=>info(t[0],t[1])).join('')
+const light=(k)=>k.startsWith('sim-')?'第 '+k.slice(4)+' 日':k.slice(5).replace('-','/')
+const pickCode=c=>day.rows.find(z=>z.c===c)
+let day,index=days.length-1,seat,n,m,topic=-1,page=0,metric=0,focus=-1,query='',filter=0,storage=true,memo={},memory=new Map(),timer
+function toast(t){const el=$('#toast');el.textContent=t;el.className='on';clearTimeout(timer);timer=setTimeout(()=>{el.className=''},2400)}
+function title(t,s=''){return `<div class="title"><h1>${E(t)}</h1>${para(s)}</div>`}
+function metrics(){
+  const delta=m.delta==null?'首个样本':`<span class="${tone(m.delta)}">${plus(m.pct)}%</span>　${plus(m.delta,0)} 亿`
+  const small=(a,b,c)=>`<div><small>${a}</small><b>${b}</b><div class="fine">${c}</div></div>`
+  return `<section class="metrics">
+    ${small('沪深成交额',fmt(m.total)+'<em> 亿</em>',delta)}
+    ${small('主板上涨占比',fmt(m.breadth,1)+'<em>%</em>',fmt(m.up)+' 涨 · '+fmt(m.down)+' 跌')}
+    ${small('涨停 / 跌停',`<span class="up">${m.seals}</span><i> / </i><span class="down">${m.loss}</span>`,'炸板 '+m.open+' 只')}
+    ${small('连板晋级',m.base==null?'—':m.advanced+'<i> / </i>'+m.base,'上日连板组')}
+    ${small('主板最高',m.top+'<em> 板</em>',m.before==null?'首个样本':'前日 '+m.before+' 板')}
+  </section>`
+}
+function hero(detail=false){
+ if(!seat)return box(day.rows.length?'暂不设观察':'今日空池',para(n.risk||'收盘没有封板对象，不沿用前一日的个股。')+act(3,'查看市场预案','primary'),'target')
+ const change=seat.pct!=null?plus(seat.pct)+'%':'待核'
+ return `<section class="spot">
+   ${row(`<h2>${svg('target',19)}${demo?'模拟观察':'唯一观察'}</h2>`,tag(seat.role))}
+   ${row(`<div><h2 class="name">${E(seat.n)}</h2><small>${E(seat.c)} · ${E(seat.k||'主因待核')}</small></div>`,`<div class="price"><b>${seat.close!=null?fmt(seat.close,2):board(seat.h)}</b><small class="${tone(seat.pct)}">${change}</small></div>`,'headline')}
+   ${para(seat.why)}
+   ${trip([['首封时间',seat.first],['收盘封单',seat.order],['封单 / 成交',seat.ratio]])}
+   ${n.risk?`<div class="warn">${svg('warning',16)}<div>${E(n.risk)}</div></div>`:''}
+   <div class="actions">${detail?act(1,'题材对照','ghost'):act(2,'查看依据','ghost')}${act(3,'打开预案','mint')}</div>
+ </section>`
+}
+function chart(){
+ const a=day.series,labels=['成交额','上涨占比','最高板'],i=focus<0?a.length-1:Math.min(focus,a.length-1)
+ const values=a.map(v=>v[metric+1]),max=Math.max(1,...values),unit=['亿','%','板'][metric]
+ const value=j=>fmt(values[j],metric===1?1:0)+' '+unit
+ const h=values.map(v=>Math.round(100*v/max))
+ let chart=`<div class="chart-read">${row(`<strong id="val">${value(i)}</strong>`,`<span id="when">${E(light(a[i][0]))}</span>`)}</div>
+  <div class="bars" aria-label="${labels[metric]}历史，点柱子看数值">${a.map((pt,j)=>`<button type="button" aria-label="${E(light(pt[0]))} ${value(j)}" aria-pressed="${i===j}" data-point="${j}"><i style="height:${h[j]}%"></i></button>`).join('')}</div>
+  ${row(`<span>${E(light(a[0][0]))}</span>`,`<span>${a.length>1?E(light(a[a.length-1][0])):''}</span>`,'axis')}
+  <div class="fine" id="pt">${a[i][4]} 涨停 · ${a[i][5]} 跌停 · 最高 ${a[i][3]} 板</div>`
+ return box('市场变化',chart+para(metric===2?n.height:n.marketNote,'explain'),'chart',seg(labels,metric,'plot'),'chart')
+}
+function chartPick(i){
+ const a=day.series
+ if(!a[i])return
+ const v=a[i]
+ focus=i
+ $$('.bars button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'))
+ $('#val').textContent=fmt(v[metric+1],metric===1?1:0)+' '+['亿','%','板'][metric]
+ $('#when').textContent=light(v[0])
+ $('#pt').textContent=v[4]+' 涨停 · '+v[5]+' 跌停 · 最高 '+v[3]+' 板'
+}
+function themeLine(g,j){
+ const mx=Math.max(...g.hist,1)
+ return `<button type="button" class="group-line" data-theme="${j}" aria-expanded="${topic===j&&page===1}"><strong>${E(g.k||'待核')}</strong><span class="spark" aria-label="近五日 ${g.hist.join(' ')}">${g.hist.map(l=>`<i style="height:${Math.max(7,100*l/mx)}%"></i>`).join('')}</span><b>${g.n}<small class="${tone(g.n-g.prev)}">${g.prev==null?'':plus(g.n-g.prev,0)}</small></b>${tag(g.stage,g.dominant?'main':g.n<g.prev?'soft':'')}${svg('angle',15)}</button>`
+}
+function groups(short=false){
+ const all=day.themes.map((g,j)=>({g,j}))
+ const view=short?all.filter(({g})=>g.focus||g.dominant||seat&&g.k===seat.k).slice(0,6):all
+ const rows=(view.length?view:all.slice(0,6)).map(({g,j})=>`<div id="g${j}" class="g ${!short&&j===topic?'opened':''}">${themeLine(g,j)}${!short&&j===topic?themeBody(g):''}</div>`).join('')
+ return box(short?'题材强弱':'题材明细',rows?`<div class="key"><span>题材</span><span>近五日</span><span>封板 / 增减</span><span>阶段</span><span></span></div>${rows}`+para(n.explain,'caption'):para('没有可核对的题材。'),'group',short?act(1,'全部题材'):tag(day.themes.length+' 组','soft'))
+}
+function themeBody(g){
+ const set=day.rows.filter(v=>v.k===g.k)
+ return `<div class="expand">${para(g.read)}
+  ${trip([['首板',g.first+' 只'],['同向晋级',g.advance+' 只'],['最高',g.h+' 板']])}
+  ${para('封板变化　'+g.hist.join(' · '),'caption')}
+  ${g.mass==null?'':para('剔除最大股后成交 '+fmt(g.mass,2)+' 亿元','caption')}
+  ${set.map(z=>stockRow(z)).join('')||para('本日没有封板成员。','caption')}
+ </div>`
+}
+function prior(){
+ if(!day.past.length)return ''
+ return box('前两日复核',day.past.map(([d,name,note,trail])=>`<div class="prior">${row(`<strong>${E(d)}　${E(name)}</strong>`,tag(note,'soft'))}${para(trail,'caption')}</div>`).join('')+para(demo?'模拟反馈只使用当前样本日已知结果。':'同一版本的历史复算，仅列截至收盘已知反馈。','caption'),'clock')
+}
+function planPreview(){
+ return box(day.next+' 预案',para(n.question,'question')+para(n.baseline!==n.question?n.baseline:'')+act(3,'逐项核验','primary'),'plan')
+}
+function cols(a,b){return `<div class="cols"><div class="stack">${a}</div><div class="stack">${b}</div></div>`}
+function home(){
+ return title(n.headline,n.lede)+metrics()+`<div class="duo">${hero()}${chart()}</div>`+cols(groups(true),planPreview()+prior())
+}
+function events(){
+ return (n.evolution||[]).length?box('盘中演变',`<div class="tape">${n.evolution.map(([t,a,b])=>`<section><time>${E(t)}</time><div><h3>${E(a)}</h3>${para(b)}</div></section>`).join('')}</div>`,'clock'):''
+}
+function themes(){
+ const highs=day.rows.filter(z=>z.h===m.top).map(z=>z.n)
+ return title(n.main,n.order)+cols(groups(),box('高度与晋级',trip([['最高板',m.top+' 板'],['连板晋级',m.base==null?'—':m.advanced+' / '+m.base],['三进四',m.times?m.recent+' / '+m.times:'待核']])+para(highs.length?'最高组　'+highs.join('、'):'本日空池','explain')+para(n.height)+para(day.note,'caption'),'chart')+events())
+}
+function target(){
+ if(!seat)return title('本日没有观察股','只保留收盘市场事实。')+hero()
+ const pair=day.compare.map(([who,why,text])=>`<div class="story">${row(`<h3>${E(who)}</h3>`,tag(why,'soft'))}${para(text)}</div>`).join('')
+ const first=box('封板与成交',trip([['首封',seat.first],['末封',seat.last||'未记录'],['成交额',seat.cash]])+para(n.reason,'explain'),'chart')
+ return title(seat.n+' · '+seat.stage,n.question)+cols(hero(true)+first+box('风险核对',para(n.risk)+(seat.risk||[]).map(t=>para(t)).join(''),'warning'),box('观察依据',list(n.logic),'target')+(pair?box('同批与跨题材对照',pair+para('对照对象只用于检验判断。','caption'),'group'):''))
+}
+function key(){return ['review.mobile.v1',data.mode,day.id,day.version,seat?seat.c:'empty',day.peers.join('-')].join('.')}
+const fields=()=>new Set(['vol1','vol2','up','down','benchmark','promoted','again','top1','top2','text'].concat((n.tests||[]).map((v,i)=>'t'+i),day.peers.map((v,i)=>'p'+i)))
+function remember(){
+ const k=key()
+ memory.set(k,{...memo})
+ try{if(Object.keys(memo).length)localStorage.setItem(k,JSON.stringify(memo));else localStorage.removeItem(k);storage=true}
+ catch(_){storage=false}
+}
+function restore(){
+ const k=key();memo={}
+ try{
+  const saved=memory.get(k)||JSON.parse(localStorage.getItem(k)||'{}')
+  for(const f of fields()){if(typeof saved[f]==='string')memo[f]=saved[f].slice(0,f==='text'?800:24)}
+  localStorage.setItem('review.mobile.check','1');localStorage.removeItem('review.mobile.check');storage=true
+ }catch(_){memo=memory.get(k)||{};storage=false}
+}
+const input=(k,label,ph='',num=false)=>`<label>${E(label)}<input type="text" autocomplete="off" inputmode="${num?'numeric':'decimal'}" maxlength="17" data-f="${k}" placeholder="${E(ph)}" value="${E(memo[k])}"></label>`
+const sel=(key,label)=>`<label>${E(label)}<div class="has-select"><select data-f="${key}">${[['','待记录'],['yes','已晋级'],['no','未晋级']].map(([v,t])=>`<option value="${v}" ${memo[key]===v?'selected':''}>${t}</option>`).join('')}</select>${svg('angle',14)}</div></label>`
+function manual(){
+ const refs=day.volume, q=refs.find(z=>z[0]==='09:59'),r=refs.find(z=>z[0]==='10:29')
+ const baselines=refs.length?`<div class="vtable"><div><span>时点</span><span>前一日</span><span>本日</span><span>两日高值</span></div>${refs.map(([t,a,b])=>`<div><b>${E(t)}</b><span>${fmt(a,2)}</span><span>${fmt(b,2)}</span><b>${fmt(Math.max(a,b),2)}</b></div>`).join('')}</div>`+para(day.volHint,'caption'):''
+ let text=box('量能与广度',q&&r?baselines+para('累计成交额以亿元为单位，涨跌家数和最后填入的时点对应。','caption')+`<div class="fields">${input('vol1','09:59 累计','亿元')}${input('vol2','10:29 累计','亿元')}${input('up','同刻上涨','家',true)}${input('down','同刻下跌','家',true)}</div><div id="vol" aria-live="polite"></div>`:para('缺少连续两日同刻成交数据，暂不核算量能。'),'chart')
+ if(!seat)return text
+ text+=box(day.checks.canTake?'高度接力':'原高度延续',para(day.checks.height)+`<div class="fields">${sel('promoted','次日 · '+(seat.h+1)+' 板')}${input('top1','次日最高','板',true)}${sel('again','再下一日 · '+(seat.h+2)+' 板')}${input('top2','再下一日最高','板',true)}</div><div id="height" aria-live="polite"></div>`,'target')
+ text+=box('同组共强',para(day.checks.peer)+para('先在高度核验中选择次日是否晋级。填涨跌幅时用百分数，未取得的数据留空。','caption')+(day.peers.length>=2?`<div class="fields">${day.peers.map((c,i)=>input('p'+i,pickCode(c).n,'%')).join('')}${input('benchmark','剔除观察股的主板中位','%')}</div>`:'')+'<div id="team" aria-live="polite"></div>'+para(day.checks.gradeNote,'caption'),'group')
+ return text
+}
+function calculate(){
+ const q=day.volume.find(z=>z[0]==='09:59'),r=day.volume.find(z=>z[0]==='10:29')
+ function show(id,v){const el=$(id);if(el)el.innerHTML=`<div class="verdict ${v.tone}"><b>${E(v.label)}</b>${E(v.message)}</div>`}
+ if(q&&r)show('#vol',logic.volume({flow:[q[2],r[2]]},{flow:[q[1],r[1]]},memo))
+ if(seat){
+  const t={seat,count:day.peers.length,min:Math.max(2,Math.floor(day.peers.length/2)+1),take:day.checks.canTake,peers:day.peers.map((c,id)=>({id}))}
+  const height=logic.height(t,memo)
+  show('#height',height);show('#team',height.tone==='warn'?height:logic.team(t,memo))
+ }
+ const steps=n.tests||[]
+ if($('#count'))$('#count').textContent='已核对 '+steps.filter((z,j)=>memo['t'+j]==='yes').length+' / '+steps.length
+ if($('#privacy'))$('#privacy').textContent=storage?'仅保存在当前浏览器，不随链接发送。':'当前浏览器无法保存，离开本页后记录可能丢失。'
+}
+function plan(){
+ const rows=n.tests||[]
+ const agenda=rows.length?box('分时核验',`<div class="tasks">${rows.map(([time,title,what,how],i)=>`<label><input data-f="t${i}" type="checkbox" ${memo['t'+i]==='yes'?'checked':''}><span class="task"><span class="tasktitle"><time>${E(time)}</time><b>${E(title)}</b></span>${para(what)}${para(how,'caption')}</span></label>`).join('')}</div>`,'clock','<span class="caption" id="count"></span>'):''
+ const base=box('条件预案',info('基准情景',n.baseline)+info('上调条件',n.bull,'strong')+info('撤回条件',n.bear,'weak')+para(n.risk,'caution'),'plan')
+ const note=box('个人手记',`<textarea data-f="text" maxlength="800" aria-label="个人手记" placeholder="记录盘中观察和收盘反馈">${E(memo.text)}</textarea>${row('<span id="privacy" class="caption"></span>','<button type="button" class="clear" data-dialog="clear">清空本日记录</button>','note-end')}`,'note')
+ return title(day.next+' 预案',n.question)+cols(base+agenda,manual()+note)
+}
+function stockRow(z){
+ return `<button type="button" data-stock="${E(z.c)}" class="stockrow"><span><b>${E(z.n)}</b><small>${E(z.c)}</small></span><span>${E(z.k||'待核')}<small>${E(z.stage)}</small></span><span>${E(board(z.h))}<small>${E(z.time||'待核')}</small></span></button>`
+}
+function filterRows(){
+ const q=query.trim().toLowerCase()
+ const result=day.rows.filter(z=>(!filter||filter===1&&z.h===1||filter===2&&z.h>1) && (!q||[z.n,z.c,z.k,z.stage].some(v=>String(v||'').toLowerCase().includes(q))))
+ $('#rows').innerHTML=result.map(stockRow).join('') || para(day.rows.length?'没有匹配项。请换个关键词或切换筛选条件。':'本日封板池为空。','caption empty')
+ $('#matches').textContent='显示 '+result.length+' / '+day.rows.length+' 只'
+}
+function audit(){
+ const rows=box('封板明细',`<label class="search">${svg('audit',17)}<input type="search" id="search" placeholder="名称、代码、题材或阶段" aria-label="搜索封板股" value="${E(query)}" maxlength="45"></label>${row(seg(['全部','首板','连板'],filter,'filter'),'<span class="caption" id="matches"></span>','filter')}<div id="rows"></div>`,'list')
+ const links=day.sources.filter(([,url])=>/^https:\/\/[a-z0-9.-]+\//i.test(url)).map(([label,url])=>`<a class="source" target="_blank" rel="noopener noreferrer" href="${E(url)}">${E(label)}</a>`).join('')
+ const scope=demo?'全部证券和数值均为虚构练习样本。系统按给定观察席展示，没有实际交易日期。':'沪深主板收盘归档。按收盘封板主因归组，多题材个股只计一次。空池不递补，盘后公告不参与当日排序。'
+ return title('数据核对',day.date+' · '+day.version)+cols(rows,box('统计口径',para(scope)+para(day.note)+para(day.verified?'补充资料核验于 '+day.verified:'','caption')+para('图表仅展示截至该日的记录，手记与核验填写不改变收盘结论。','caption'),'note')+prior()+(links?box('公开资料',links,'list'):''))
+}
+function view(){
+ day=days[index];n=day.story;seat=day.seat;m=day.stats
+}
+const viewId=()=>tabs[page][0]
+const hostedDemo=demo&&['https:','http:'].includes(location.protocol)
+function hash(){
+ const tail=page===1&&topic>=0?'&g='+encodeURIComponent(day.themes[topic].k):''
+ return (hostedDemo?'?':'#')+'d='+day.id+'&p='+viewId()+tail
+}
+function sync(replace=false){
+ const h=hash()
+ if(hostedDemo?location.search===h&&!location.hash:location.hash===h)return
+ try{history[replace?'replaceState':'pushState'](null,'',h)}catch(_){location.hash=h.slice(1)}
+}
+function fromHash(){
+ const source=location.hash.startsWith('#d=')?location.hash:hostedDemo?location.search:location.hash
+ const v=new URLSearchParams(source.slice(1)),idx=days.findIndex(z=>z.id===v.get('d'))
+ index=idx<0?days.length-1:idx
+ page=Math.max(0,tabs.findIndex(t=>t[0]===v.get('p')))
+ view();topic=page===1&&v.has('g')?day.themes.findIndex(z=>z.k===v.get('g')):-1
+ query='';filter=metric=0;focus=-1;restore();draw()
+}
+function draw(top=true){
+ document.title=day.date+' · '+tabs[page][2]+' | 复盘工作台'+(demo?' · 模拟':'')
+ $('#datebar').innerHTML=days.length>1?`<label class="choose">${svg('calendar',16)}<span>${E(day.short)}</span>${svg('angle',14)}<select id="date" aria-label="选择复盘日期">${days.map((o,i)=>`<option value="${i}" ${index===i?'selected':''}>${E(o.date)}</option>`).reverse().join('')}</select></label>`:`<span class="date-only">${E(day.short)}</span>`
+ $('#nav').innerHTML=tabs.map(([ic,mobile,desktop],j)=>`<button data-go="${j}" ${page===j?'aria-current="page"':''}>${svg(ic,21)}<span>${mobile}</span><span>${desktop}</span></button>`).join('')
+ $('#foot').textContent=demo?'纯模拟 · 所有名称和数据均为虚构练习样本':'沪深主板 · '+day.id+' 15:00 收盘 · 仅供复盘，不构成投资建议'
+ root.innerHTML=[home,themes,target,plan,audit][page]()
+ if(page===3)calculate()
+ if(page===4)filterRows()
+ if(top)window.scrollTo(0,0)
+ if(top&&page===1&&topic>=0)reveal()
+}
+function reveal(){requestAnimationFrame(()=>{const g=$('#g'+topic);if(g)g.scrollIntoView({block:'start'})})}
+function dialog(title,html){
+ $('#dialogTitle').textContent=title;$('#dialogBody').innerHTML=html
+ const el=$('#dialog')
+ if(el.showModal){if(!el.open)el.showModal()}else el.setAttribute('open','')
+}
+function close(){const el=$('#dialog');if(el.close)el.close();else el.removeAttribute('open')}
+function share(){
+ const url=location.origin+location.pathname+hash()
+ const hint='复制链接发给朋友，或在微信里点右上角菜单转发。'+(demo?'这是公开模拟页，任何人都能打开。':'')
+ dialog('转发当前页面',para(day.date+' · '+tabs[page][2]+(topic>=0&&page===1?' · '+day.themes[topic].k:''),'question')+para(hint)+`<input id="url" aria-label="页面链接" readonly value="${E(url)}"><button type="button" data-dialog="copy" class="primary">复制链接</button>`+para('链接只包含日期和页面位置，不包含个人手记。','caption'))
+}
+async function copy(){
+ const input=$('#url')
+ input.focus();input.select();input.setSelectionRange(0,input.value.length)
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(input.value)
+  else if(!document.execCommand('copy'))throw Error()
+  close();toast('链接已复制')
+ }catch(_){toast('请长按已选中的链接复制')}
+}
+function onClick(e){
+ const el=e.target.closest('button')
+ if(!el)return
+ const a=el.dataset
+ if(el.id==='share')return share()
+ if(a.go!=null){
+  const to=+a.go
+  if(to!==page){topic=-1;query='';filter=0;page=to;sync()}
+  draw();return
+ }
+ if(a.theme!=null){
+  const old=page;page=1;topic=topic===+a.theme?-1:+a.theme;sync(old===1);draw(false)
+  if(topic>=0)reveal()
+  return
+ }
+ if(a.point!=null)return chartPick(+a.point)
+ if(a.plot!=null){metric=+a.plot;$('.chart').outerHTML=chart();return}
+ if(a.stock!=null){
+  const z=pickCode(a.stock)
+  if(!z)return
+  const g=day.themes.find(t=>t.k===z.k),isSeat=seat&&z.c===seat.c
+  dialog(z.n,para(z.c+' · '+(z.k||'待核'))+trip([['高度',board(z.h)],['首封',z.time||'待核'],['阶段',z.stage]])+para(isSeat?seat.why:g&&g.read)+para(isSeat?n.risk:'对照成员，不增加观察席位。','caption')+(isSeat?act(2,'查看单股证据','primary'):''))
+  return
+ }
+ if(a.filter!=null){filter=+a.filter;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.filter===filter?'true':'false'));filterRows();return}
+ if(a.dialog==='close')close()
+ if(a.dialog==='copy')copy()
+ if(a.dialog==='clear')dialog('清空本日记录？',para('将只清除 '+day.date+' 的手记和核验填写，其他日期保留。')+'<div class="actions"><button data-dialog="close" type="button" class="ghost">取消</button><button type="button" data-dialog="confirm" class="danger">确认清空</button></div>')
+ if(a.dialog==='confirm'){memo={};remember();close();draw(false);toast(storage?'本日记录已清空':'仅清空了本次页面上的记录')}
+}
+function edit(e){
+ const el=e.target
+ if(el.id==='date'&&e.type==='change'){
+   index=+el.value;topic=focus=-1;metric=filter=0;query='';view();restore();sync();draw()
+ }else if(el.id==='search'){query=el.value;filterRows()}
+ else if(el.dataset.f&&fields().has(el.dataset.f)){
+   const k=el.dataset.f,value=el.type==='checkbox'?(el.checked?'yes':''):el.value
+   if(value)memo[k]=value;else delete memo[k]
+   remember();calculate()
+ }
+}
+$('#mode').textContent=demo?'纯模拟':'收盘'
+$('#dialog [data-dialog="close"]').innerHTML=svg('close')
+$('#share').innerHTML=svg('share')
+$('#share').hidden=!hostedDemo
+document.addEventListener('click',e=>{if(e.target.closest('dialog [data-go]'))close();onClick(e)})
+document.addEventListener('input',edit)
+document.addEventListener('change',edit)
+addEventListener('hashchange',()=>{close();fromHash()})
+if(hostedDemo)addEventListener('popstate',()=>{close();fromHash()})
+fromHash()
+
+})();
+</script></body></html>
